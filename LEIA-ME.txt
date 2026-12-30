@@ -1,0 +1,90 @@
+WUKONG CO-OP, DE GUILHERME AZEVEDO, O REI
+O QUE O APP FAZ
+=========================================
+
+COMO ABRIR
+1. Antes de extrair o zip: botão direito nele, Propriedades, marque
+   "Desbloquear", OK. Depois extraia para uma pasta sua.
+2. Abra o jogo pelo ReadyM, entre na sala e solte o personagem.
+3. Dê dois cliques em "ABRIR-WUKONG.bat" e espere aparecer
+   "Conectado ao seu personagem". Pode levar 1 minuto.
+Não precisa instalar nada nem abrir como administrador.
+
+COMO LER
+[TEMPORÁRIO]   Vale enquanto está ligado. Desligou ou fechou o app, volta ao normal.
+[FICA SALVO]   Grava no personagem. Não tem botão de desfazer.
+(x)            Multiplicador: 1 = normal, 2 = dobro.
+
+NO CO-OP
+O app mexe só no personagem de quem está com ele aberto.
+Cada amigo abre o app no próprio PC. Não altera o jogo nem o mod.
+
+O QUE JÁ FOI TESTADO
+Com o jogo e o co-op abertos: vida, mana, defesa, força, dinheiro, pontos
+de habilidade e troca de bastão. Foi numa versão anterior do app, conferindo
+os valores do jogo.
+O resto só passou em simulação. Teste um por um.
+Ainda não sabemos se o dano maior vale em todo inimigo no co-op: cada
+inimigo é controlado pelo PC de um dos jogadores.
+
+
+1. SOBREVIVÊNCIA [TEMPORÁRIO]
+Modo deus (Num 1) ............... vida cheia e quase nenhum dano
+Vida (Num 2), mana (Num 3), fôlego (Num 4), foco (Num 5) infinitos
+Cabaça infinita (Num 6) ......... a cura nunca acaba
+Transformação sem fim (Num 9)
+Espírito sempre pronto (Num 0)
+Relíquia sempre pronta (Num .)
+Não perde o equilíbrio (Num -)
+Sem fogo, gelo, veneno e choque (Num /)
+
+2. COMBATE [TEMPORÁRIO]
+Dano absurdo (Ctrl+Num 1) ....... ataque vezes 1000
+Crítico sempre (Num +)
+Multiplicar dano (x) ............ de 0 a 1000 (Ctrl+Num 2)
+Multiplicar defesa (x) .......... de 0 a 100 (Ctrl+Num 3)
+Gasto de fôlego (x) ............. 0 não gasta, 1 é o normal (Ctrl+Num 4)
+
+3. GANHOS
+Dinheiro ganho (x) e experiência ganha (x), de 1 a 100.
+O que você ganhar com eles ligados [FICA SALVO].
+
+4. ATRIBUTOS E RESISTÊNCIAS [TEMPORÁRIO]
+Você escreve o número: vida, mana e fôlego máximos, ataque, defesa,
+recuperação, crítico, bônus e redução de dano, gelo, fogo, veneno, choque.
+
+5. NO PERSONAGEM [FICA SALVO]
+Dinheiro, nível, experiência e pontos de habilidade.
+Para nível e experiência: clique em Aplicar e mate um inimigo.
+
+6. MEUS ITENS [FICA SALVO]
+Trocar uma peça por outra do mesmo tipo (a antiga some).
+Mudar a quantidade de materiais e remédios, ou encher todos.
+
+7. PEGAR ITENS [FICA SALVO]
+Um item, ou de uma vez: tudo, só armas, só armaduras, só amuletos ou só
+a categoria aberta. Funciona assim:
+- Vá até um santuário e abra a loja.
+- Clique em "Desbloquear" no app e depois em "Começar".
+- Compre 1 do remédio indicado. A cada compra chega um item novo.
+- Repita até a barra encher. "Pular" e "Parar" ficam na barra.
+Se uma peça não chegar, a fila para sozinha.
+"Desbloquear tudo" deixa de fora: relíquias da história, itens de missão,
+pílulas de aumento permanente e itens vendidos à parte (Deluxe e pré-venda).
+
+O QUE NÃO TEM
+Velocidade, altura do pulo, feitiço sem recarga e pontos de relíquia.
+
+CUIDADOS
+- Faça uma cópia do seu progresso antes de desbloquear muita coisa.
+- Use só na sala de vocês, com todo mundo sabendo.
+- Não tire o antivírus. Se ele reclamar, pare e mande o print.
+- Algo estranho no jogo? Feche o app: os poderes temporários voltam ao normal.
+
+ATUALIZAÇÃO
+Quando sair versão nova, aparece o botão "Atualização disponível" no app.
+Ele só baixa se você clicar. Confere cada arquivo, fecha e abre de novo.
+
+As fotos dos itens vêm do projeto Army-man-gif/Wukong, no GitHub (CC0).
+O que não tem foto lá usa desenho do próprio app. A capa vem da Steam
+instalada no seu PC. Black Myth: Wukong é da Game Science.

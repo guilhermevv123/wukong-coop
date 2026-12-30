@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Wukong Co-op</title>
+<style>
+:root{--fundo:#141517;--faixa:#1b1d20;--placa:#212428;--placa2:#2a2e33;--linha:#33383e;--texto:#eceae4;--apaga:#9a9da1;--ouro:#ff9a1f;--ouro2:#ffc164;--ok:#7fd18a;--erro:#ff7b6b;
+--q1:#8b9095;--q2:#6fb27a;--q3:#5b9fe0;--q4:#b07be8;--q5:#f0a63a;--q6:#ef5a4a}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--fundo);color:var(--texto);font:15px/1.4 Bahnschrift,"Segoe UI",sans-serif;display:grid;grid-template:150px 1fr/212px 1fr;user-select:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:#3a3f45;border-radius:5px;border:2px solid var(--fundo)}
+header{grid-column:1/-1;position:relative;overflow:hidden;background:#141517 url(library_hero.jpg) no-repeat 40px 26%/790px auto;border-bottom:1px solid #000}
+header:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#141517 40px,#14151766 300px,transparent 460px,#141517f0 680px,#141517 800px),linear-gradient(0deg,#141517 0,transparent 45%)}
+header>*{position:relative}
+.logo{position:absolute;left:24px;top:16px;height:84px;max-width:290px;object-fit:contain;object-position:left center}
+.vitais{position:absolute;right:24px;bottom:16px;width:min(540px,46%);display:none}
+.pronto .vitais{display:block}
+.barra{display:grid;grid-template-columns:58px 1fr 92px;gap:10px;align-items:center;font-size:13px;margin-top:5px}
+.barra i{height:8px;background:#0008;border-radius:4px;overflow:hidden;display:block}.barra i b{display:block;height:100%;width:0;transition:width .3s;border-radius:4px}
+.barra span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.fichas{display:flex;gap:18px;justify-content:flex-end;margin-bottom:8px;font-size:14px;color:#cfcdc7}.fichas b{color:var(--ouro2);font-variant-numeric:tabular-nums;font-weight:600}
+nav{background:var(--faixa);padding:16px 12px;display:flex;flex-direction:column;gap:4px;border-right:1px solid #000}
+nav button{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:8px;color:var(--apaga);font-size:16px}
+nav button:hover{background:var(--placa);color:var(--texto)}
+nav button.on{background:var(--placa2);color:#fff}nav button.on svg{color:var(--ouro)}
+nav svg{width:20px;height:20px;flex:none}
+.sinal{margin-top:auto;padding:12px 14px;border-radius:8px;background:var(--fundo);font-size:13.5px;color:var(--apaga);display:flex;gap:10px;align-items:flex-start}
+.sinal:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--erro);margin-top:5px;flex:none}
+.procurando .sinal:before,.esperando .sinal:before{background:var(--ouro);animation:pisca 1s infinite alternate}.pronto .sinal:before{background:var(--ok)}
+@keyframes pisca{to{opacity:.25}}
+main{overflow:auto;padding:20px 24px 90px}
+section{display:none}section.on{display:block}
+h2{font-size:15px;font-weight:600;color:var(--ouro);margin:0 0 6px}
+.colunas{columns:2 400px;column-gap:28px}.grupo{break-inside:avoid;margin-bottom:24px}
+.linha{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 10px;border-radius:7px}
+.linha:hover{background:var(--faixa)}.linha.on{background:var(--placa)}
+.linha .nome{flex:1;line-height:1.2}.linha small{display:block;color:var(--apaga);font-size:12.5px;margin-top:2px}
+kbd{font:12.5px Bahnschrift,sans-serif;color:var(--apaga);width:78px;flex:none}.linha.on kbd{color:var(--ouro2)}
+.chave{width:42px;height:24px;border-radius:12px;background:#0b0c0d;box-shadow:inset 0 0 0 1px var(--linha);position:relative;flex:none;transition:background .15s}
+.chave:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#c9c9c6;transition:transform .15s}
+.chave[aria-checked=true]{background:var(--ouro)}.chave[aria-checked=true]:after{transform:translateX(18px);background:#1a1206}
+.num{display:flex;align-items:center;background:#0f1011;border-radius:6px;box-shadow:inset 0 0 0 1px var(--linha);height:32px}
+.num input{width:78px;background:none;border:0;text-align:center;color:var(--ouro2);outline:0;font-variant-numeric:tabular-nums}
+.num:focus-within{box-shadow:inset 0 0 0 1px var(--ouro)}.num button{width:26px;height:32px;color:var(--ouro);font-size:18px}.num em{font-style:normal;color:var(--apaga);padding-right:9px;font-size:13px}
+.bt{background:var(--placa2);padding:8px 16px;border-radius:7px;white-space:nowrap}.bt:hover{background:#383d44}
+.bt.f{background:var(--ouro);color:#1a1206;font-weight:600}.bt.f:hover{background:var(--ouro2)}
+.bt:disabled{opacity:.45;cursor:default}
+.nota{color:var(--apaga);margin:0 0 16px;max-width:70ch}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center;position:sticky;top:-20px;background:var(--fundo);padding:12px 0;z-index:2}
+.filtros input[type=search]{background:#0f1011;border:0;box-shadow:inset 0 0 0 1px var(--linha);border-radius:7px;padding:9px 14px;width:230px;outline:0}
+.filtros input[type=search]:focus{box-shadow:inset 0 0 0 1px var(--ouro)}
+.chip{padding:7px 13px;border-radius:7px;color:var(--apaga);background:var(--faixa)}.chip:hover{color:var(--texto)}.chip.on{background:var(--ouro);color:#1a1206;font-weight:600}
+.filtros label{display:flex;gap:7px;align-items:center;color:var(--apaga);margin-left:auto;cursor:pointer}.filtros label input{accent-color:var(--ouro);width:16px;height:16px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:12px;margin-bottom:26px}
+.item{background:var(--faixa);border-radius:9px;padding:0 0 10px;text-align:center;position:relative;overflow:hidden;content-visibility:auto;contain-intrinsic-size:138px 176px;display:flex;flex-direction:column}
+.item .img{height:112px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 95%,color-mix(in srgb,var(--q) 42%,transparent),transparent 72%);border-bottom:2px solid var(--q)}
+.item img{width:98px;height:98px;object-fit:contain;transition:transform .15s}.item:hover img{transform:scale(1.08)}.item:hover{background:var(--placa)}
+.item .sem{font:46px/1 "STKaiti","KaiTi","Microsoft YaHei",serif;color:var(--q);opacity:.75}
+.item p{padding:9px 8px 0;font-size:13.5px;line-height:1.22;flex:1}
+.selo{position:absolute;left:7px;top:7px;font-size:11.5px;background:#000b;border-radius:5px;padding:2px 7px;color:var(--ouro2)}
+.qt{position:absolute;right:7px;top:7px;background:#000b;border-radius:5px;padding:2px 7px;font-size:13px;font-variant-numeric:tabular-nums}
+.vazio{padding:50px 20px;text-align:center;color:var(--apaga);background:var(--faixa);border-radius:10px}
+.capa{position:fixed;inset:0;background:#000a;display:none;justify-content:flex-end;z-index:5}.capa.on{display:flex}
+.gaveta{width:min(620px,94vw);height:100%;background:var(--fundo);padding:22px;overflow:auto;box-shadow:-20px 0 50px #000;animation:entra .18s ease-out}
+@keyframes entra{from{transform:translateX(40px);opacity:0}}
+.topo{display:flex;gap:18px;align-items:center;margin-bottom:18px}.topo .img{width:124px;height:124px;border-radius:10px;background:radial-gradient(circle,color-mix(in srgb,var(--q) 45%,#0000),transparent 75%),var(--faixa);display:grid;place-items:center;flex:none}
+.topo img{width:112px;height:112px;object-fit:contain}.topo h3{font-size:23px;line-height:1.15;font-weight:600}.topo .sem{font:64px/1 "STKaiti","KaiTi",serif;color:var(--q)}
+.topo p{color:var(--apaga);margin-top:5px}.topo p b{color:var(--q);font-weight:600}
+.acoes{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;align-items:center}
+.passos{list-style:none;padding:0;counter-reset:p}.passos li{counter-increment:p;display:flex;gap:14px;padding:12px;background:var(--faixa);border-radius:8px;margin-bottom:8px;align-items:center}.passos li:before{content:counter(p);color:var(--ouro);font-size:22px;font-weight:600;width:18px;text-align:center}.passos img{width:52px;height:52px;object-fit:contain}
+#aviso{position:fixed;left:236px;bottom:20px;max-width:640px;background:var(--placa2);border-left:4px solid var(--ouro);padding:13px 18px;border-radius:7px;box-shadow:0 8px 30px #000a;transform:translateY(90px);opacity:0;transition:.2s;z-index:9}
+#aviso.on{transform:none;opacity:1}#aviso.ok{border-color:var(--ok)}#aviso.erro{border-color:var(--erro)}
+svg.des{width:92px;height:92px;overflow:visible;transition:transform .15s}.item:hover svg.des{transform:scale(1.08)}.topo svg.des{width:104px;height:104px}.passos svg.des,.fila svg.des{width:48px;height:48px;flex:none}
+.item img.cheia{width:100%;height:112px;object-fit:cover}.topo img.cheia{width:100%;height:100%;border-radius:10px;object-fit:cover}
+.novidade{display:none!important;margin-top:auto;background:var(--ouro)!important;color:#1a1206!important;font-weight:600;font-size:15px!important}.novidade.on{display:flex!important;animation:sobe .4s}.novidade.on+.sinal{margin-top:0}
+/* abertura */
+#abre{position:fixed;inset:0;background:#0c0b0b;z-index:50;cursor:pointer;transition:opacity .6s,transform .7s cubic-bezier(.5,0,.2,1)}
+#abre video,#abre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#abre.sai{opacity:0;transform:scale(1.08);pointer-events:none}
+/* entrada do app */
+.entra header{animation:desce .6s cubic-bezier(.2,.8,.2,1) both}.entra nav button{animation:lado .5s cubic-bezier(.2,.8,.2,1) both}.entra nav button:nth-of-type(2){animation-delay:.07s}.entra nav button:nth-of-type(3){animation-delay:.14s}
+.entra .grupo{animation:sobe .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms)}
+section.on{animation:sobe .32s cubic-bezier(.2,.8,.2,1)}
+.nova .item{animation:carta .36s cubic-bezier(.2,.9,.3,1.1) both;animation-delay:calc(var(--i,0)*18ms)}
+@keyframes desce{from{transform:translateY(-100%)}}@keyframes lado{from{transform:translateX(-40px);opacity:0}}@keyframes sobe{from{transform:translateY(16px);opacity:0}}@keyframes carta{from{transform:translateY(18px) scale(.94);opacity:0}}
+nav{position:relative}.marca{position:absolute;left:12px;right:12px;top:0;height:48px;border-radius:8px;background:var(--placa2);box-shadow:inset 3px 0 0 var(--ouro);transition:transform .28s cubic-bezier(.3,1.3,.5,1);z-index:0}nav button{position:relative;z-index:1}nav button.on{background:none}
+.item{transition:transform .16s,background .16s}.item:hover{transform:translateY(-4px)}.item:active{transform:scale(.97)}
+.item:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#fff2 50%,transparent 60%);transform:translateX(-110%);pointer-events:none}.item:hover:after{transform:translateX(110%);transition:transform .55s}
+.bt,.chip{transition:background .15s,transform .1s}.bt:active,.chip:active{transform:scale(.95)}
+.linha.on .chave{box-shadow:0 0 14px #ff9a1f66}
+.assina{position:absolute;left:26px;bottom:14px;font:700 12.5px Rei,serif;letter-spacing:.14em;color:#e9c987}
+.brasa{position:absolute;bottom:-6px;width:3px;height:3px;border-radius:50%;background:#ffb04a;animation:brasa 7s linear infinite;opacity:0}
+@keyframes brasa{10%{opacity:.9}80%{opacity:.5}to{transform:translate(30px,-150px);opacity:0}}
+@font-face{font-family:Rei;src:url(cinzel.woff2)}
+/* desbloquear em massa */
+.massa{background:linear-gradient(100deg,#3a1d10,#241612 55%,var(--faixa));border-radius:11px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
+.massa h3{font-size:18px;font-weight:600;margin-right:auto}.massa .bt{background:#0006}.massa .bt:hover{background:#0009}.massa .bt.f{background:var(--ouro)}.massa .bt.f:hover{background:var(--ouro2)}.massa small{opacity:.7;margin-left:5px;font-size:13px;font-variant-numeric:tabular-nums}
+.fila{position:fixed;left:236px;right:24px;bottom:18px;background:#26201b;border-radius:12px;padding:12px 16px;display:none;gap:14px;align-items:center;box-shadow:0 12px 40px #000c;z-index:4;overflow:hidden}.fila.on{display:flex;animation:sobe .3s}
+.fila img{width:48px;height:48px;object-fit:contain}.fila div{flex:1;line-height:1.3}.fila.on~#aviso{bottom:104px}.fila b{color:var(--ouro2)}.fila small{color:var(--apaga);display:block;font-size:13.5px}
+.fila i{position:absolute;left:0;bottom:0;height:4px;background:linear-gradient(90deg,#b4400f,var(--ouro),var(--ouro2));width:100%;transform-origin:left;transform:scaleX(0);transition:transform .4s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="procurando">
+<div id="abre"><video muted playsinline preload="auto" src="abertura.mp4"></video></div>
+<header><span id="brasas"></span><img class="logo" src="logo.png" alt="Black Myth: Wukong" onerror="this.remove()"><span class="assina">Guilherme Azevedo, o Rei</span>
+<div class="vitais"><div class="fichas"><span>Nível <b id="v-nivel"></b></span><span>Pontos <b id="v-pontos"></b></span><span>Dinheiro <b id="v-dinheiro"></b></span><span>Ataque <b id="v-ataque"></b></span><span>Defesa <b id="v-defesa"></b></span></div>
+<div class="barra"><span>Vida</span><i><b id="b-vida" style="background:#d8493b"></b></i><span id="t-vida"></span></div>
+<div class="barra"><span>Mana</span><i><b id="b-mana" style="background:#4b8fd6"></b></i><span id="t-mana"></span></div>
+<div class="barra"><span>Fôlego</span><i><b id="b-folego" style="background:#e0b64a"></b></i><span id="t-folego"></span></div></div></header>
+<nav><span class="marca" id="marca"></span>
+<button data-aba="poderes" class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>Poderes</button>
+<button data-aba="meus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l1 12H4zM8.500 8a3.500 3.500 0 0 1 7 0"/></svg>Meus itens</button>
+<button data-aba="pegar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Pegar itens</button>
+<button class="novidade" id="novidade"></button><div class="sinal" id="sinal">Procurando o jogo...</div></nav>
+<main>
+<section id="poderes" class="on"><div class="colunas" id="lista"></div></section>
+<section id="meus"><p class="nota">Clique numa peça para trocar por outra do mesmo tipo, ou num material para mudar a quantidade. As trocas ficam salvas no personagem.</p><div id="tenho"></div></section>
+<section id="pegar"><div class="massa" id="massa"></div><div class="filtros" id="filtros"></div><div class="grade" id="grade"></div></section>
+</main>
+<div class="capa" id="capa"><div class="gaveta" id="gaveta"></div></div>
+<div class="fila" id="fila"></div>
+<div id="aviso" role="status"></div>
+<script src="desenhos.js"></script>
+<script>
+const $=(s,p=document)=>p.querySelector(s), el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+const simples=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+let D,api,cat={},E={},bolsaN=-1,avisoN=0,pedidoTxt='null',filtro={cat:'p5',busca:'',melhor:true}
+const figura=c=>c.foto?`<img loading="lazy" ${c.foto.startsWith('gc_')?'class="cheia" ':''}src="fotos/${c.foto}" alt="" onerror="this.outerHTML=desenho(cat[${c.id}])">`:desenho(c)
+const cor=c=>`--q:var(--q${Math.min(6,Math.max(1,c.qual))})`
+const RAR=['','Comum','Incomum','Raro','Épico','Lendário','Mítico']
+const tipoTxt=c=>c.tipo==6?D.posicoes[c.pos]:D.tipos[c.tipo]
+const cartao=(c,x='')=>el(`<button class="item" style="${cor(c)}" title="${esc(c.nome)}">${x}<span class="img">${figura(c)}</span><p>${esc(c.nome)}${c.tipo==18&&c.versoes>1?` <span style="color:var(--apaga)">versão ${c.ver}</span>`:''}</p></button>`)
+
+function montar(){
+  const L=$('#lista'); L.innerHTML=''
+  let ordem=1;for(const g of D.grupos){const G=el(`<div class="grupo" style="--i:${ordem++}"><h2>${g.titulo}</h2></div>`); for(const i of g.itens)G.append(linha(i,false)); L.append(G)}
+  const S=el('<div class="grupo" style="--i:0"><h2>Fica salvo no personagem</h2></div>'); for(const i of D.salvar)S.append(linha(i,true)); L.prepend(S)
+  const F=$('#filtros'); F.innerHTML='<input type="search" placeholder="Buscar item" aria-label="Buscar item">'
+  const cats=[['p5','Bastões'],['p0','Cabeça'],['p1','Corpo'],['p2','Braços'],['p3','Pernas'],['p7','Amuletos'],['p6','Relíquias'],['p4','Porongos'],['t18','Espíritos'],['t7','Pílulas'],['t3','Materiais'],['t4','Remédios'],['t19','Sementes'],['t11','Receitas'],['tudo','Tudo']]
+  for(const [k,n] of cats){const b=el(`<button class="chip" data-k="${k}">${n}</button>`); b.onclick=()=>{filtro.cat=k;grade()}; F.append(b)}
+  F.append(el('<label><input type="checkbox" checked>Só a melhor versão</label>'))
+  $('input[type=search]',F).oninput=e=>{filtro.busca=simples(e.target.value);grade()}
+  $('input[type=checkbox]',F).onchange=e=>{filtro.melhor=e.target.checked;grade()}
+  grade()
+}
+function linha(i,salvar){
+  const r=el(`<div class="linha" data-id="${i.id}"><kbd>${i.tecla}</kbd></div>`)
+  if(!salvar){const c=el(`<button class="chave" role="switch" aria-checked="false" aria-label="${esc(i.texto)}"></button>`);c.onclick=()=>{const v=c.getAttribute('aria-checked')!='true';pinta(r,v);api.ligar(i.id,v)};r.append(c)}
+  r.append(el(`<span class="nome">${i.texto}${i.dica?`<small>${i.dica}</small>`:''}</span>`))
+  if(i.val!==null){
+    const n=el(`<span class="num">${i.passo?'<button aria-label="menos">‹</button>':''}<input inputmode="decimal" aria-label="${esc(i.texto)}: valor">${i.passo?'<button aria-label="mais">›</button>':''}${i.un?`<em>${i.un}</em>`:''}</span>`), p=$('input',n)
+    const grava=async v=>{p.value=await api.valor(i.id,v)}
+    p.value=D.valores[i.id]; p.onchange=()=>grava(p.value); p.onkeydown=e=>{if(e.key=='Enter')p.blur()}
+    if(i.passo){const [a,b]=n.querySelectorAll('button');a.onclick=()=>grava((+p.value-i.passo).toFixed(2));b.onclick=()=>grava((+p.value+i.passo).toFixed(2))}
+    r.append(n)
+    if(salvar){const b=el('<button class="bt">Aplicar</button>');b.onclick=async()=>{await grava(p.value);api.aplicar(i.id)};r.append(b)}
+  }
+  return r
+}
+const pinta=(r,v)=>{r.classList.toggle('on',v);$('.chave',r)?.setAttribute('aria-checked',v)}
+const tem=id=>E.bolsa?.equip.some(e=>e.id==id)
+function serve(c){
+  const k=filtro.cat, ok=k=='tudo'||(k[0]=='p'?c.tipo==6&&c.pos==k.slice(1):c.tipo==k.slice(1))
+  return ok&&!c.pago&&(!filtro.busca||simples(c.nome).includes(filtro.busca))&&(!filtro.melhor||c.ver==c.versoes)
+}
+function grade(){
+  document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.k==filtro.cat))
+  massa(); const chave=filtro.cat+filtro.busca+filtro.melhor, g=$('#grade'), l=D.catalogo.filter(serve).sort((a,b)=>b.qual-a.qual||a.nome.localeCompare(b.nome))
+  g.classList.toggle('nova',chave!=grade.chave); grade.chave=chave
+  g.replaceChildren(...(l.length?l.map((c,i)=>{const b=cartao(c,tem(c.id)?'<span class="selo">Você tem</span>':'');if(i<30)b.style.setProperty('--i',i);b.onclick=()=>abrirPegar(c);return b}):[el('<p class="vazio" style="grid-column:1/-1">Nada com esse nome. Tente a categoria Tudo.</p>')]))
+}
+function meus(){
+  const T=$('#tenho'),b=E.bolsa; T.innerHTML=''
+  if(!b?.equip.length)return T.append(el('<p class="vazio">Entre na partida para ver seus itens aqui.</p>'))
+  const bloco=(t,cs)=>{if(!cs.length)return;T.append(el(`<h2>${t}</h2>`));const g=el('<div class="grade"></div>');g.append(...cs);T.append(g)}
+  for(const [p,n] of [[5,'Bastões'],[0,'Cabeça'],[1,'Corpo'],[2,'Braços'],[3,'Pernas'],[7,'Amuletos'],[6,'Relíquias'],[4,'Porongos']])
+    bloco(n,b.equip.filter(e=>cat[e.id]?.pos==p).map(e=>{const k=cartao(cat[e.id],e.uso?'<span class="selo">Em uso</span>':'');k.onclick=()=>p==4?dizer('O porongo não dá para trocar por aqui. Use Pegar itens.','info'):abrirTroca(e);return k}))
+  for(const [t,n] of [[3,'Materiais'],[4,'Remédios e bebidas'],[19,'Sementes']])
+    bloco(n,b.itens.filter(e=>cat[e.id]?.tipo==t).map(e=>{const k=cartao(cat[e.id],`<span class="qt">${e.num}</span>`);k.onclick=()=>abrirQtd(e);return k}))
+  const enc=el('<button class="bt f" style="margin-bottom:22px">Encher todos os materiais e remédios</button>');enc.onclick=()=>api.encher();T.prepend(enc)
+}
+// desbloquear em massa: so a melhor versao, sem o que voce ja tem, sem reliquia de historia e sem pilula
+const temNome=c=>c.tipo==6?E.bolsa?.equip.some(e=>cat[e.id]?.nome==c.nome):E.bolsa?.itens.some(e=>e.id==c.id&&e.num>0)
+const LOTES={armas:['Só armas',c=>c.tipo==6&&c.pos==5],armaduras:['Só armaduras',c=>c.tipo==6&&c.pos!==null&&c.pos<=3],amuletos:['Só amuletos',c=>c.tipo==6&&c.pos==7],
+ tudo:['Desbloquear tudo',c=>(c.tipo==6&&c.pos!==null&&c.pos!=6)||[3,4,11,18,19].includes(c.tipo)]}
+const lote=f=>D.catalogo.filter(c=>f(c)&&c.ver==c.versoes&&!c.pago&&!/^sapo de|^baw-baw/i.test(c.nome)&&!temNome(c)).sort((a,b)=>b.qual-a.qual)
+function massa(){
+  const M=$('#massa'); M.innerHTML='<h3>Desbloquear de uma vez</h3>'
+  const cat1=filtro.cat, atual=$(`.chip[data-k="${cat1}"]`)?.textContent, extra=!['tudo','p5','p6','t7','t9','t10'].includes(cat1)
+  const l=['tudo','armas','armaduras','amuletos'].map(k=>[k,LOTES[k]]); if(extra)l.push(['cat',['Só '+atual.toLowerCase(),c=>cat1[0]=='p'?c.tipo==6&&c.pos==cat1.slice(1):c.tipo==cat1.slice(1)]])
+  for(const [k,[n,f]] of l){const q=lote(f),b=el(`<button class="bt ${k=='tudo'?'f':''}" ${q.length?'':'disabled'}>${n}<small>${q.length}</small></button>`);b.onclick=()=>abrirMassa(n,q,k=='tudo'||cat1=='t3'||cat1=='t4');M.append(b)}
+}
+function abrirMassa(n,q,encher){
+  const a=el('<div class="acoes"><button class="bt f">Começar</button><button class="bt">Agora não</button></div>'), g=el('<div class="grade nova"></div>')
+  a.children[0].onclick=()=>{api.massa(q.map(c=>c.id),encher);fechar()}; a.children[1].onclick=fechar
+  g.append(...q.slice(0,60).map((c,i)=>{const k=cartao(c);k.style.setProperty('--i',Math.min(i,20));k.disabled=true;return k}))
+  abrir(div(`<h3 style="font-size:23px;font-weight:600;margin-bottom:12px">${n}: ${q.length} itens</h3><ol class="passos"><li>Vá até um santuário e abra a loja.</li><li>Compre 1 do remédio indicado na barra de baixo. A cada compra chega um item novo.</li><li>Continue comprando até a barra encher. Pode parar quando quiser.</li></ol><p class="nota">O que chegar fica salvo no personagem. Faça uma cópia do seu progresso antes.</p>`),a,g)
+}
+function novidade(n){
+  const b=$('#novidade'); if(b.classList.contains('on')==!!n)return; b.classList.toggle('on',!!n); if(!n)return
+  b.textContent='Atualização disponível'
+  b.onclick=()=>{const a=el('<div class="acoes"><button class="bt f">Atualizar agora</button><button class="bt">Depois</button></div>');a.children[0].onclick=()=>{api.atualizar();fechar()};a.children[1].onclick=fechar
+    abrir(div(`<h3 style="font-size:23px;font-weight:600;margin-bottom:12px">Versão ${esc(n.versao)}</h3><p class="nota">${esc(n.notas)}</p><p class="nota">O app baixa, fecha e abre de novo sozinho. Seus números e seu personagem continuam iguais.</p>`),a)}
+}
+let filaTxt=''
+function fila(p){
+  const x=JSON.stringify(p); if(x==filaTxt)return; filaTxt=x; const F=$('#fila'); F.classList.toggle('on',!!p); if(!p)return
+  const c=cat[p.item]; if(!c)return
+  if(!F.firstChild){F.innerHTML='<span class="fig"></span><div></div><button class="bt">Pular</button><button class="bt">Parar</button><i></i>';const b=F.querySelectorAll('button');b[0].onclick=()=>api.pular();b[1].onclick=()=>api.parar()}
+  $('.fig',F).innerHTML=figura(c); $('div',F).innerHTML=`Próximo: <b>${esc(c.nome)}</b><small>Compre 1 ${esc(p.isca)}${p.preco?` por ${p.preco}`:''}. ${p.feitos} de ${p.total} prontos.</small>`; $('i',F).style.transform=`scaleX(${p.feitos/p.total})`
+}
+const topo=c=>`<div class="topo" style="${cor(c)}"><div class="img">${figura(c)}</div><div><h3>${esc(c.nome)}</h3><p>${tipoTxt(c)}, <b>${RAR[c.qual]||''}</b></p></div></div>`
+function abrir(...n){$('#gaveta').replaceChildren(...n);$('#gaveta').scrollTop=0;$('#capa').classList.add('on')}
+function fechar(){$('#capa').classList.remove('on')}
+const div=h=>{const d=document.createElement('div');d.innerHTML=h;return d}
+function abrirTroca(e){
+  const c=cat[e.id], op=D.catalogo.filter(x=>x.tipo==6&&!x.pago&&x.pos==c.pos&&!tem(x.id)&&x.ver==x.versoes).sort((a,b)=>b.qual-a.qual||a.nome.localeCompare(b.nome))
+  const g=el('<div class="grade"></div>')
+  g.append(...op.map(x=>{const k=cartao(x);k.onclick=()=>confirmar(e,c,x);return k}))
+  abrir(div(topo(c)+`<p class="nota">${e.uso?'<b style="color:var(--ouro2)">Você está usando esta peça.</b> Tire no menu do jogo antes de trocar. ':''}Escolha no que ela vai virar. A peça antiga some. Para ganhar sem perder nada, use Pegar itens.</p>`),g)
+}
+function confirmar(e,de,para){
+  const a=el('<div class="acoes"><button class="bt f">Trocar agora</button><button class="bt">Voltar</button></div>')
+  a.children[0].onclick=()=>{api.trocar(e.uid,de.id,para.id);fechar()}; a.children[1].onclick=()=>abrirTroca(e)
+  abrir(div(topo(para)+`<p class="nota">Sua peça <b>${esc(de.nome)}</b> vira esta. Fica salvo no personagem.</p>`),a)
+}
+function abrirQtd(e){
+  const c=cat[e.id], a=el(`<div class="acoes"><span class="num"><input inputmode="numeric" value="${e.num}" aria-label="Quantidade"></span><button class="bt f">Aplicar</button><button class="bt">Máximo (${c.max})</button></div>`)
+  const p=$('input',a); a.children[1].onclick=()=>{api.quantidade(c.id,parseInt(p.value)||0);fechar()}; a.children[2].onclick=()=>{api.quantidade(c.id,c.max);fechar()}
+  abrir(div(topo(c)+'<p class="nota">Quantos você quer ter?</p>'),a)
+}
+function abrirPegar(c){
+  const ja=c.tipo==6&&tem(c.id), a=el(`<div class="acoes"><button class="bt f" ${ja?'disabled':''}>Pegar este item</button></div>`)
+  a.children[0].onclick=()=>{api.pegar(c.id);fechar()}
+  abrir(div(topo(c)+`<p class="nota">${ja?'Você já tem esta peça.':'A loja do santuário vai te entregar este item. Você não perde nenhuma peça.'}</p>`),a)
+}
+function abrirPedido(p){
+  const c=cat[p.item], a=el('<div class="acoes"><button class="bt f">Já comprei</button><button class="bt">Cancelar</button></div>')
+  a.children[0].onclick=a.children[1].onclick=()=>{api.terminar();fechar()}
+  abrir(div(topo(c)+`<ol class="passos"><li>Vá até um santuário e abra a loja.</li><li>${p.foto?`<img src="fotos/${p.foto}" alt="">`:''}<span>Compre 1 <b>${esc(p.isca)}</b>${p.preco?` por ${p.preco}`:''}.</span></li><li><span>Você recebe <b>${esc(c.nome)}</b> no lugar.</span></li></ol>`),a)
+}
+let some; function dizer(t,tipo){const a=$('#aviso');a.textContent=t;a.className='on '+tipo;clearTimeout(some);some=setTimeout(()=>a.className=tipo,5000)}
+const fala={sem_jogo:'Jogo fechado. Abra pelo atalho do co-op.',procurando:'Procurando seu personagem. Pode levar 1 minuto.',esperando:'Jogo aberto. Entre na partida e solte o personagem.',pronto:'Conectado ao seu personagem'}
+function mostrar(s){
+  if(!s.bolsa)s.bolsa=E.bolsa; E=s; fila(s.lote); novidade(s.nova); document.body.className=s.estado; $('#sinal').textContent=fala[s.estado]
+  document.querySelectorAll('.linha').forEach(r=>{if($('.chave',r))pinta(r,s.on.includes(r.dataset.id))})
+  const v=s.vals; if(v.vida){for(const k of ['vida','mana','folego']){$('#b-'+k).style.width=100*v[k][0]/v[k][1]+'%';$('#t-'+k).textContent=v[k][0]+' / '+v[k][1]}
+    for(const k of ['nivel','pontos','dinheiro','ataque','defesa'])$('#v-'+k).textContent=v[k]==null?'':v[k].toLocaleString('pt-BR')}
+  if(s.aviso.n>avisoN){avisoN=s.aviso.n;dizer(s.aviso.texto,s.aviso.tipo)}
+  if(s.bolsa_n!=bolsaN){bolsaN=s.bolsa_n;meus();grade()}
+  const p=JSON.stringify(s.pedido); if(p!=pedidoTxt){pedidoTxt=p;if(s.pedido)abrirPedido(s.pedido)}
+}
+document.querySelectorAll('nav button[data-aba]').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button[data-aba],section').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#'+b.dataset.aba).classList.add('on');$('main').scrollTop=0;marcar()})
+const marcar=()=>{const b=$('nav button[data-aba].on');$('#marca').style.transform=`translateY(${b.offsetTop}px)`;$('#marca').style.height=b.offsetHeight+'px'}
+$('#capa').onclick=e=>{if(e.target.id=='capa')fechar()}; onkeydown=e=>{if(e.key=='Escape')fechar()}
+// abertura: toca o video, com som pelo Windows; clique ou tecla pula
+function abertura(){
+  const A=$('#abre'),v=$('video',A); let saiu=false
+  const sai=pulou=>{if(saiu)return;saiu=true;if(pulou)api?.som(false);A.classList.add('sai');document.body.dataset.entra=1;document.documentElement.classList.add('entra');setTimeout(()=>A.remove(),750);setTimeout(()=>document.documentElement.classList.remove('entra'),1800)}
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){A.innerHTML='<img src="abertura_fim.jpg" alt="">';setTimeout(sai,1600);A.onclick=()=>sai(true);return}
+  v.onplaying=()=>api.som(true); v.onended=()=>sai(); v.onerror=()=>sai(); A.onclick=()=>sai(true); addEventListener('keydown',()=>sai(true),{once:true}); setTimeout(sai,9000)
+  v.play().catch(()=>sai())
+}
+for(let i=0;i<12;i++)$('#brasas').append(el(`<i class="brasa" style="left:${300+i*47}px;animation-delay:${-i*1.7}s;animation-duration:${6+i%4}s"></i>`))
+async function comecar(){
+  api=window.pywebview.api; abertura(); marcar(); D=await api.inicio(); D.catalogo.forEach(c=>cat[c.id]=c); montar(); meus()
+  const volta=async()=>{try{mostrar(await api.estado(bolsaN))}catch(e){console.error(e)}setTimeout(volta,400)}; volta()
+}
+window.pywebview?.api?.inicio?comecar():addEventListener('pywebviewready',comecar)
+</script>
+</body>
+</html>

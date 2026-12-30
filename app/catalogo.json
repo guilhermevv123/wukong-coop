@@ -1,0 +1,6351 @@
+{
+"1002": {
+"nome": "Volição",
+"tipo": 1,
+"qual": 5,
+"max": 0,
+"pos": null
+},
+"1003": {
+"nome": "Pílula de Lótus de Jade Celestial",
+"tipo": 7,
+"qual": 6,
+"max": 5,
+"pos": null
+},
+"1004": {
+"nome": "Pílula Taiyi Celestial",
+"tipo": 7,
+"qual": 6,
+"max": 5,
+"pos": null
+},
+"1005": {
+"nome": "Pílula Nonária Celestial",
+"tipo": 7,
+"qual": 6,
+"max": 5,
+"pos": null
+},
+"1107": {
+"nome": "Pó da Destreza Corporal",
+"tipo": 11,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"1110": {
+"nome": "Pílula Flamejante Septenária",
+"tipo": 11,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"1111": {
+"nome": "Pílulas Salva-vidas",
+"tipo": 11,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"1113": {
+"nome": "Pó da Ascenção",
+"tipo": 11,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"1115": {
+"nome": "Pílula da Recuperação Espiritual",
+"tipo": 11,
+"qual": 6,
+"max": 1,
+"pos": null
+},
+"1118": {
+"nome": "Decocção Vital",
+"tipo": 11,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"1121": {
+"nome": "Decocção Tonificante",
+"tipo": 11,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"1130": {
+"nome": "Decocção da Longevidade",
+"tipo": 11,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"1134": {
+"nome": "Remédio Fortificante",
+"tipo": 11,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"1136": {
+"nome": "Pílula da Miragem",
+"tipo": 11,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"1142": {
+"nome": "Grânulos da Amplificação de Aura Loong",
+"tipo": 11,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"1144": {
+"nome": "Repelente de Males",
+"tipo": 11,
+"qual": 2,
+"max": 1,
+"pos": null
+},
+"1156": {
+"nome": "Pílula Nonária",
+"tipo": 7,
+"qual": 5,
+"max": 9,
+"pos": null
+},
+"1157": {
+"nome": "Pílula Taiyi",
+"tipo": 7,
+"qual": 5,
+"max": 9,
+"pos": null
+},
+"1158": {
+"nome": "Pílula de Lótus de Jade",
+"tipo": 7,
+"qual": 5,
+"max": 9,
+"pos": null
+},
+"1159": {
+"nome": "Medicamento de Liberação da Mente",
+"tipo": 7,
+"qual": 5,
+"max": 18,
+"pos": null
+},
+"1160": {
+"nome": "Pílula do Touro de Ferro",
+"tipo": 7,
+"qual": 5,
+"max": 12,
+"pos": null
+},
+"1161": {
+"nome": "Pílula Suplementar Yang",
+"tipo": 7,
+"qual": 5,
+"max": 36,
+"pos": null
+},
+"1162": {
+"nome": "Decocção do Floreio",
+"tipo": 7,
+"qual": 5,
+"max": 36,
+"pos": null
+},
+"1163": {
+"nome": "Pílula de Jade Aquática",
+"tipo": 7,
+"qual": 5,
+"max": 36,
+"pos": null
+},
+"1164": {
+"nome": "Pílula Wujin",
+"tipo": 7,
+"qual": 5,
+"max": 36,
+"pos": null
+},
+"1166": {
+"nome": "Grânulos de Ginseng Superiores",
+"tipo": 11,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"1168": {
+"nome": "Grânulos Mata-Tigre Superiores",
+"tipo": 11,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"1169": {
+"nome": "Pílula dos Cinco Skandhas",
+"tipo": 7,
+"qual": 6,
+"max": 1,
+"pos": null
+},
+"1170": {
+"nome": "Grânulos de Escama Reluzente",
+"tipo": 11,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"1801": {
+"nome": "Templo de Pinheiro",
+"tipo": 17,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"1802": {
+"nome": "Cume Erodido pelo Vento",
+"tipo": 17,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"1803": {
+"nome": "Bosque Nevado",
+"tipo": 17,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"1804": {
+"nome": "Gruta das Memórias",
+"tipo": 17,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"1805": {
+"nome": "Montanhas Abraseadas",
+"tipo": 17,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"1806": {
+"nome": "Montanha do Retorno da Mente",
+"tipo": 17,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"1998": {
+"nome": "Verme do Vinho Desperto",
+"tipo": 9,
+"qual": 5,
+"max": 0,
+"pos": null
+},
+"1999": {
+"nome": "Vinha Aromática Luojia",
+"tipo": 10,
+"qual": 5,
+"max": 0,
+"pos": null
+},
+"2001": {
+"nome": "Vinho de Palma",
+"tipo": 4,
+"qual": 1,
+"max": 0,
+"pos": null
+},
+"2002": {
+"nome": "Vinho de Palma de 3 Anos",
+"tipo": 4,
+"qual": 2,
+"max": 0,
+"pos": null
+},
+"2003": {
+"nome": "Vinho de Palma de 5 Anos",
+"tipo": 4,
+"qual": 3,
+"max": 0,
+"pos": null
+},
+"2004": {
+"nome": "Vinho de Palma de 10 Anos",
+"tipo": 4,
+"qual": 4,
+"max": 0,
+"pos": null
+},
+"2005": {
+"nome": "Vinho de Palma de 18 Anos",
+"tipo": 4,
+"qual": 4,
+"max": 0,
+"pos": null
+},
+"2006": {
+"nome": "Vinho de Palma de 30 Anos",
+"tipo": 4,
+"qual": 5,
+"max": 0,
+"pos": null
+},
+"2007": {
+"nome": "Bebida Primata",
+"tipo": 4,
+"qual": 6,
+"max": 0,
+"pos": null
+},
+"2008": {
+"nome": "Licor Seco",
+"tipo": 4,
+"qual": 5,
+"max": 0,
+"pos": null
+},
+"2009": {
+"nome": "Romance da Ponte Azulada",
+"tipo": 4,
+"qual": 5,
+"max": 0,
+"pos": null
+},
+"2010": {
+"nome": "Infusão de Carneiro",
+"tipo": 4,
+"qual": 3,
+"max": 0,
+"pos": null
+},
+"2011": {
+"nome": "Infusão Despreocupante",
+"tipo": 4,
+"qual": 5,
+"max": 0,
+"pos": null
+},
+"2012": {
+"nome": "Bálsamo Loong",
+"tipo": 4,
+"qual": 6,
+"max": 0,
+"pos": null
+},
+"2019": {
+"nome": "Essência de Jade",
+"tipo": 4,
+"qual": 5,
+"max": 0,
+"pos": null
+},
+"2020": {
+"nome": "Embriaguez dos Mil Dias",
+"tipo": 4,
+"qual": 6,
+"max": 0,
+"pos": null
+},
+"2021": {
+"nome": "Orvalho de Jade",
+"tipo": 4,
+"qual": 6,
+"max": 0,
+"pos": null
+},
+"2022": {
+"nome": "Infusão de Pinheiro",
+"tipo": 4,
+"qual": 4,
+"max": 0,
+"pos": null
+},
+"2023": {
+"nome": "Poente dos Nove Céus",
+"tipo": 4,
+"qual": 5,
+"max": 0,
+"pos": null
+},
+"2024": {
+"nome": "Vinho Azedo",
+"tipo": 4,
+"qual": 5,
+"max": 0,
+"pos": null
+},
+"2204": {
+"nome": "Pó Aquecedor",
+"tipo": 4,
+"qual": 2,
+"max": 9,
+"pos": null
+},
+"2205": {
+"nome": "Pó Antimiasma",
+"tipo": 4,
+"qual": 2,
+"max": 9,
+"pos": null
+},
+"2206": {
+"nome": "Pó Antichoque",
+"tipo": 4,
+"qual": 2,
+"max": 9,
+"pos": null
+},
+"2207": {
+"nome": "Pó da Destreza Corporal",
+"tipo": 4,
+"qual": 4,
+"max": 3,
+"pos": null
+},
+"2208": {
+"nome": "Pó Resfriante",
+"tipo": 4,
+"qual": 2,
+"max": 9,
+"pos": null
+},
+"2210": {
+"nome": "Pílula Flamejante Septenária",
+"tipo": 4,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"2211": {
+"nome": "Pílulas Salva-vidas",
+"tipo": 4,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"2213": {
+"nome": "Pó da Ascenção",
+"tipo": 4,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"2215": {
+"nome": "Pílula da Recuperação Espiritual",
+"tipo": 4,
+"qual": 6,
+"max": 1,
+"pos": null
+},
+"2218": {
+"nome": "Decocção Vital",
+"tipo": 4,
+"qual": 3,
+"max": 6,
+"pos": null
+},
+"2221": {
+"nome": "Decocção Tonificante",
+"tipo": 4,
+"qual": 3,
+"max": 6,
+"pos": null
+},
+"2224": {
+"nome": "Grânulos da Amplificação",
+"tipo": 4,
+"qual": 3,
+"max": 6,
+"pos": null
+},
+"2227": {
+"nome": "Grânulos Mata-Tigre",
+"tipo": 4,
+"qual": 2,
+"max": 9,
+"pos": null
+},
+"2230": {
+"nome": "Decocção da Longevidade",
+"tipo": 4,
+"qual": 3,
+"max": 6,
+"pos": null
+},
+"2234": {
+"nome": "Remédio Fortificante",
+"tipo": 4,
+"qual": 3,
+"max": 6,
+"pos": null
+},
+"2236": {
+"nome": "Pílula da Miragem",
+"tipo": 4,
+"qual": 4,
+"max": 3,
+"pos": null
+},
+"2245": {
+"nome": "Grânulos da Amplificação de Aura Loong",
+"tipo": 4,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"2247": {
+"nome": "Repelente de Males",
+"tipo": 4,
+"qual": 2,
+"max": 9,
+"pos": null
+},
+"2251": {
+"nome": "Grânulos de Ginseng Superiores",
+"tipo": 4,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"2252": {
+"nome": "Grânulos de Ginseng",
+"tipo": 4,
+"qual": 3,
+"max": 6,
+"pos": null
+},
+"2253": {
+"nome": "Grânulos Mata-Tigre Superiores",
+"tipo": 4,
+"qual": 4,
+"max": 3,
+"pos": null
+},
+"2254": {
+"nome": "Grânulos de Escama Reluzente",
+"tipo": 4,
+"qual": 4,
+"max": 3,
+"pos": null
+},
+"2301": {
+"nome": "Folha do Salgueiro de Guanyin",
+"tipo": 4,
+"qual": 6,
+"max": 1,
+"pos": null
+},
+"2302": {
+"nome": "Desabrochares Floridos",
+"tipo": 4,
+"qual": 6,
+"max": 1,
+"pos": null
+},
+"2303": {
+"nome": "Lágrima da Tartaruga",
+"tipo": 4,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"2304": {
+"nome": "Bigode de Loong Malogrado",
+"tipo": 4,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"2305": {
+"nome": "Plântulas do Monte Lingtai",
+"tipo": 4,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"2306": {
+"nome": "Sopro de Fogo",
+"tipo": 4,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"2307": {
+"nome": "Sementes de Lótus Celestial",
+"tipo": 4,
+"qual": 3,
+"max": 3,
+"pos": null
+},
+"2308": {
+"nome": "Vinha Perene",
+"tipo": 4,
+"qual": 3,
+"max": 3,
+"pos": null
+},
+"2309": {
+"nome": "Relíquia do Tigre",
+"tipo": 4,
+"qual": 3,
+"max": 3,
+"pos": null
+},
+"2310": {
+"nome": "Brotos de Loureiro",
+"tipo": 4,
+"qual": 3,
+"max": 3,
+"pos": null
+},
+"2311": {
+"nome": "Neve Doce",
+"tipo": 4,
+"qual": 2,
+"max": 3,
+"pos": null
+},
+"2312": {
+"nome": "Chifre Relâmpago",
+"tipo": 4,
+"qual": 2,
+"max": 3,
+"pos": null
+},
+"2313": {
+"nome": "Ferroador Letal",
+"tipo": 4,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"2314": {
+"nome": "Caroço de Pêssego Púrpura",
+"tipo": 4,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"2315": {
+"nome": "Pedra da Montanha Calcedônia",
+"tipo": 4,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"2316": {
+"nome": "Grânulo de Ferro",
+"tipo": 4,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"2317": {
+"nome": "Carapaça do Besouro Sonífero",
+"tipo": 4,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"2318": {
+"nome": "Pílula de Cobre",
+"tipo": 4,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"2319": {
+"nome": "Brotos de Goji",
+"tipo": 4,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"2320": {
+"nome": "Fruta de Dao",
+"tipo": 4,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"2321": {
+"nome": "Estimulante de Fogo",
+"tipo": 4,
+"qual": 2,
+"max": 3,
+"pos": null
+},
+"2322": {
+"nome": "Sangue do Galo de Crista Dupla",
+"tipo": 4,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"2323": {
+"nome": "Gema Vesicular",
+"tipo": 4,
+"qual": 2,
+"max": 3,
+"pos": null
+},
+"2324": {
+"nome": "Orquídea Graciosa",
+"tipo": 4,
+"qual": 4,
+"max": 3,
+"pos": null
+},
+"2325": {
+"nome": "Lótus de Jade Macio",
+"tipo": 4,
+"qual": 3,
+"max": 3,
+"pos": null
+},
+"2326": {
+"nome": "Ginseng de Aço",
+"tipo": 4,
+"qual": 3,
+"max": 3,
+"pos": null
+},
+"2327": {
+"nome": "Crânio de Cabra",
+"tipo": 4,
+"qual": 3,
+"max": 3,
+"pos": null
+},
+"2328": {
+"nome": "Crisântemo Resistente ao Gelo",
+"tipo": 4,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"2329": {
+"nome": "Chifre Pujante",
+"tipo": 4,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"2401": {
+"nome": "Pergaminho Ruyi",
+"tipo": 4,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"2402": {
+"nome": "Talismã do Rastro do Incenso",
+"tipo": 4,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"2403": {
+"nome": "Pincel da Raposa das Neves",
+"tipo": 4,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"3003": {
+"nome": "Núcleo Mental",
+"tipo": 3,
+"qual": 4,
+"max": 999,
+"pos": null
+},
+"3144": {
+"nome": "Ponta de Lança Chubai",
+"tipo": 3,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"3201": {
+"nome": "Alcaçuz",
+"tipo": 3,
+"qual": 2,
+"max": 999,
+"pos": null
+},
+"3202": {
+"nome": "Ginseng Envelhecido",
+"tipo": 3,
+"qual": 2,
+"max": 999,
+"pos": null
+},
+"3203": {
+"nome": "Flor de Jade Aromática",
+"tipo": 3,
+"qual": 2,
+"max": 999,
+"pos": null
+},
+"3204": {
+"nome": "Lingzhi Púrpura",
+"tipo": 3,
+"qual": 2,
+"max": 999,
+"pos": null
+},
+"3205": {
+"nome": "Campânula Flamejante",
+"tipo": 3,
+"qual": 2,
+"max": 999,
+"pos": null
+},
+"3206": {
+"nome": "Gentiana",
+"tipo": 3,
+"qual": 2,
+"max": 999,
+"pos": null
+},
+"3207": {
+"nome": "Pérola Arbórea",
+"tipo": 3,
+"qual": 2,
+"max": 999,
+"pos": null
+},
+"3208": {
+"nome": "Pera Celestial",
+"tipo": 3,
+"qual": 3,
+"max": 999,
+"pos": null
+},
+"3209": {
+"nome": "Bicho-da-Seda Definhante",
+"tipo": 3,
+"qual": 2,
+"max": 999,
+"pos": null
+},
+"3211": {
+"nome": "Ginseng Milenar",
+"tipo": 3,
+"qual": 3,
+"max": 999,
+"pos": null
+},
+"3212": {
+"nome": "Fungo Cabeça-de-Macaco",
+"tipo": 3,
+"qual": 3,
+"max": 999,
+"pos": null
+},
+"3214": {
+"nome": "Lingzhi Nove Coroas",
+"tipo": 3,
+"qual": 3,
+"max": 999,
+"pos": null
+},
+"3215": {
+"nome": "Minério Flamejante",
+"tipo": 3,
+"qual": 2,
+"max": 999,
+"pos": null
+},
+"3216": {
+"nome": "Lótus de Jade",
+"tipo": 3,
+"qual": 2,
+"max": 999,
+"pos": null
+},
+"3217": {
+"nome": "Cogumelo Cabeça-de-Cobra",
+"tipo": 3,
+"qual": 2,
+"max": 999,
+"pos": null
+},
+"3218": {
+"nome": "Tâmara Ardente",
+"tipo": 3,
+"qual": 3,
+"max": 999,
+"pos": null
+},
+"3219": {
+"nome": "Lótus Dourado",
+"tipo": 3,
+"qual": 2,
+"max": 999,
+"pos": null
+},
+"3301": {
+"nome": "Girino",
+"tipo": 3,
+"qual": 4,
+"max": 999,
+"pos": null
+},
+"3302": {
+"nome": "Fera do Rebordo Dourada",
+"tipo": 3,
+"qual": 4,
+"max": 999,
+"pos": null
+},
+"3304": {
+"nome": "Mão Esquerda de Bodisatva",
+"tipo": 3,
+"qual": 4,
+"max": 999,
+"pos": null
+},
+"3305": {
+"nome": "Mão Direita de Bodisatva",
+"tipo": 3,
+"qual": 4,
+"max": 999,
+"pos": null
+},
+"3306": {
+"nome": "Pedacinho de Ouro",
+"tipo": 3,
+"qual": 2,
+"max": 999,
+"pos": null
+},
+"3307": {
+"nome": "Pedaço de Ouro",
+"tipo": 3,
+"qual": 3,
+"max": 999,
+"pos": null
+},
+"3308": {
+"nome": "Punhado de Ouro",
+"tipo": 3,
+"qual": 4,
+"max": 999,
+"pos": null
+},
+"3309": {
+"nome": "Sangue do Touro de Ferro",
+"tipo": 3,
+"qual": 4,
+"max": 999,
+"pos": null
+},
+"3310": {
+"nome": "Nó do Vazio",
+"tipo": 3,
+"qual": 5,
+"max": 999,
+"pos": null
+},
+"3901": {
+"nome": "Presa de Jade",
+"tipo": 3,
+"qual": 2,
+"max": 1,
+"pos": null
+},
+"3902": {
+"nome": "Ourébano Flamejante",
+"tipo": 3,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"3903": {
+"nome": "Coração de Pedra",
+"tipo": 3,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"3904": {
+"nome": "Ágata de Vento Samadhi",
+"tipo": 3,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"3905": {
+"nome": "Cristal de Fogo Samádi",
+"tipo": 3,
+"qual": 5,
+"max": 6,
+"pos": null
+},
+"3906": {
+"nome": "Perna de Aranha",
+"tipo": 3,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"3907": {
+"nome": "Olho Brilhante Dourado",
+"tipo": 3,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"3916": {
+"nome": "Chifre Nebuloso Estelar",
+"tipo": 3,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"3917": {
+"nome": "Garra do Tremor Montanhês",
+"tipo": 3,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"3918": {
+"nome": "Tendão Marítimo",
+"tipo": 3,
+"qual": 6,
+"max": 1,
+"pos": null
+},
+"3919": {
+"nome": "Cauda do Trovão",
+"tipo": 3,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"3920": {
+"nome": "Osso do Trovão",
+"tipo": 3,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"3921": {
+"nome": "Pérola de Loong",
+"tipo": 3,
+"qual": 4,
+"max": 10,
+"pos": null
+},
+"3923": {
+"nome": "Radiância Cósmica",
+"tipo": 3,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"3924": {
+"nome": "Lasca de Fera Bishui",
+"tipo": 3,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"3925": {
+"nome": "Chifre Perfurante do Firmamento",
+"tipo": 3,
+"qual": 6,
+"max": 6,
+"pos": null
+},
+"3926": {
+"nome": "Ferroador Letal",
+"tipo": 3,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"3927": {
+"nome": "Chifre Férreo do Rei Touro",
+"tipo": 3,
+"qual": 6,
+"max": 9,
+"pos": null
+},
+"3928": {
+"nome": "Chifre de Crepusculante",
+"tipo": 3,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"3929": {
+"nome": "Fio Venenoso",
+"tipo": 3,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"3930": {
+"nome": "Cosmo Radiante",
+"tipo": 3,
+"qual": 6,
+"max": 1,
+"pos": null
+},
+"3931": {
+"nome": "Olho Escurecido",
+"tipo": 3,
+"qual": 6,
+"max": 1,
+"pos": null
+},
+"3932": {
+"nome": "Coração à Vontade",
+"tipo": 3,
+"qual": 6,
+"max": 1,
+"pos": null
+},
+"3950": {
+"nome": "Filamento",
+"tipo": 3,
+"qual": 2,
+"max": 999,
+"pos": null
+},
+"3951": {
+"nome": "Seda",
+"tipo": 3,
+"qual": 3,
+"max": 999,
+"pos": null
+},
+"3952": {
+"nome": "Folhas de Ferro Gélidas",
+"tipo": 3,
+"qual": 4,
+"max": 999,
+"pos": null
+},
+"3953": {
+"nome": "Filamento de Ouro Fino",
+"tipo": 3,
+"qual": 5,
+"max": 999,
+"pos": null
+},
+"3954": {
+"nome": "Fita Celestial",
+"tipo": 3,
+"qual": 6,
+"max": 999,
+"pos": null
+},
+"3958": {
+"nome": "Espírito Pétreo",
+"tipo": 3,
+"qual": 2,
+"max": 999,
+"pos": null
+},
+"3959": {
+"nome": "Núcleo Yaoguai",
+"tipo": 3,
+"qual": 3,
+"max": 999,
+"pos": null
+},
+"3960": {
+"nome": "Areia Férrea Refinada",
+"tipo": 3,
+"qual": 4,
+"max": 999,
+"pos": null
+},
+"3961": {
+"nome": "Núcleo de Árvore Dourada",
+"tipo": 3,
+"qual": 5,
+"max": 999,
+"pos": null
+},
+"3962": {
+"nome": "Aço Kun",
+"tipo": 3,
+"qual": 6,
+"max": 999,
+"pos": null
+},
+"3963": {
+"nome": "Skandha da Forma",
+"tipo": 3,
+"qual": 2,
+"max": 1,
+"pos": null
+},
+"3964": {
+"nome": "Skandha da Sensação",
+"tipo": 3,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"3965": {
+"nome": "Skandha da Mente",
+"tipo": 3,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"3966": {
+"nome": "Skandha da Escolha",
+"tipo": 3,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"3967": {
+"nome": "Skandha da Consciência",
+"tipo": 3,
+"qual": 6,
+"max": 1,
+"pos": null
+},
+"4001": {
+"nome": "Austeridade de Pedra",
+"tipo": 5,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"4002": {
+"nome": "Vontade do Tigre",
+"tipo": 5,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"4003": {
+"nome": "Pedra da Sobriedade",
+"tipo": 5,
+"qual": 3,
+"max": 9,
+"pos": null
+},
+"4006": {
+"nome": "Peça de Ouro Arhat ",
+"tipo": 5,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"4007": {
+"nome": "Globo Ocular de Buda",
+"tipo": 5,
+"qual": 3,
+"max": 99,
+"pos": null
+},
+"4008": {
+"nome": "Essência da Pedra",
+"tipo": 5,
+"qual": 3,
+"max": 9,
+"pos": null
+},
+"4009": {
+"nome": "Tambor Chocalho Antigo",
+"tipo": 5,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"4011": {
+"nome": "Escamas de Loong",
+"tipo": 5,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"4014": {
+"nome": "Fatia Corporal Pungente",
+"tipo": 5,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"4015": {
+"nome": "Grânulo de Fortalecimento Ósseo Especial",
+"tipo": 5,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"4017": {
+"nome": "Granizo Violeta",
+"tipo": 5,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"4021": {
+"nome": "Espírito do Capitão Voz Sábia",
+"tipo": 5,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"4022": {
+"nome": "Espírito do Capitão Onda Kalpa",
+"tipo": 5,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"4023": {
+"nome": "Espírito do Capitão Ilusão Vazia",
+"tipo": 5,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"4024": {
+"nome": "Espírito do Capitão Visão de Lótus",
+"tipo": 5,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"4025": {
+"nome": "Porongo de Volição",
+"tipo": 3,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"4043": {
+"nome": "Eco do Passado",
+"tipo": 5,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"4044": {
+"nome": "Agulha Ensanguentada",
+"tipo": 5,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"4050": {
+"nome": "紫云山蝎子精进战计数隐形道具",
+"tipo": 5,
+"qual": 5,
+"max": 5,
+"pos": null
+},
+"4051": {
+"nome": "小弥勒隐形道具",
+"tipo": 5,
+"qual": 5,
+"max": 8,
+"pos": null
+},
+"4052": {
+"nome": "监牢双头鼠隐形道具",
+"tipo": 5,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"4053": {
+"nome": "杨显任务隐形道具",
+"tipo": 5,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"4054": {
+"nome": "Casulos de Arroz",
+"tipo": 5,
+"qual": 4,
+"max": 3,
+"pos": null
+},
+"4055": {
+"nome": "Protótipo de Verme Encouraçado",
+"tipo": 5,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"4091": {
+"nome": "Olhos Famintos",
+"tipo": 14,
+"qual": 6,
+"max": 1,
+"pos": null
+},
+"4092": {
+"nome": "Orelhas Fumegantes",
+"tipo": 14,
+"qual": 6,
+"max": 1,
+"pos": null
+},
+"4093": {
+"nome": "Narina da Arrogância",
+"tipo": 14,
+"qual": 6,
+"max": 1,
+"pos": null
+},
+"4094": {
+"nome": "Língua Cobiçosa",
+"tipo": 14,
+"qual": 6,
+"max": 1,
+"pos": null
+},
+"4095": {
+"nome": "Corpo Aflito",
+"tipo": 14,
+"qual": 6,
+"max": 1,
+"pos": null
+},
+"4096": {
+"nome": "Mente Liberta",
+"tipo": 14,
+"qual": 6,
+"max": 1,
+"pos": null
+},
+"5001": {
+"nome": "Marés Vermelhas",
+"tipo": 8,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"5004": {
+"nome": "Pó Azul",
+"tipo": 8,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"5006": {
+"nome": "Cinzas Letárgicas",
+"tipo": 8,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"5008": {
+"nome": "Trovão Sombrio",
+"tipo": 8,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"5009": {
+"nome": "Nuvem Voadora",
+"tipo": 8,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"5014": {
+"nome": "Fluxo Ébano",
+"tipo": 8,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"5016": {
+"nome": "Geada",
+"tipo": 8,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"5017": {
+"nome": "Abismo Umbral",
+"tipo": 8,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"5018": {
+"nome": "Granizo Violeta",
+"tipo": 8,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"5019": {
+"nome": "Revestimento Dourado",
+"tipo": 8,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"5024": {
+"nome": "Domo Azul",
+"tipo": 8,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"5101": {
+"nome": "Imobilizar",
+"tipo": 8,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"5102": {
+"nome": "Anel de Fogo",
+"tipo": 8,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"5103": {
+"nome": "Bloqueio de Magias",
+"tipo": 8,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"5201": {
+"nome": "Passo Fugaz",
+"tipo": 8,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"5202": {
+"nome": "Rigidez Pétrea",
+"tipo": 8,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"5301": {
+"nome": "Fios Múltiplos",
+"tipo": 8,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"5302": {
+"nome": "Fio da Vida",
+"tipo": 8,
+"qual": 5,
+"max": 1,
+"pos": null
+},
+"5501": {
+"nome": "Imobilizar",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5502": {
+"nome": "Rigidez Pétrea",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5503": {
+"nome": "Fios Múltiplos",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5504": {
+"nome": "Banho de Calor",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5513": {
+"nome": "Quebra-Crânios",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5514": {
+"nome": "Andarilho dos Ventos",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5516": {
+"nome": "Camada de Gelo",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5517": {
+"nome": "Coração Frio",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5518": {
+"nome": "Mente Coletiva",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5520": {
+"nome": "Banho de Calor",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5521": {
+"nome": "Resolutividade Fria",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5523": {
+"nome": "Infusão de Relâmpago",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5524": {
+"nome": "Banho de Gelo",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5525": {
+"nome": "Banho de Gelo",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5604": {
+"nome": "Rigidez Pétrea",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5620": {
+"nome": "Rigidez Pétrea",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5624": {
+"nome": "Passo Fugaz",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5625": {
+"nome": "Rigidez Pétrea",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5704": {
+"nome": "Fio da Vida",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5724": {
+"nome": "Fios Múltiplos",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5801": {
+"nome": "Destransformar",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5802": {
+"nome": "Destransformar",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5804": {
+"nome": "Destransformar",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5806": {
+"nome": "Surto Ardente",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5808": {
+"nome": "Destransformar",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5814": {
+"nome": "Destransformar",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5816": {
+"nome": "Destransformar",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5817": {
+"nome": "Destransformar",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5818": {
+"nome": "Autodetonação",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5819": {
+"nome": "Destransformar",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5824": {
+"nome": "Destransformar",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5839": {
+"nome": "Destransformar",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5901": {
+"nome": "Vigor",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5904": {
+"nome": "Artes Marciais",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5908": {
+"nome": "Postura Esmagadora",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5909": {
+"nome": "Postura do Pilar",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5910": {
+"nome": "Postura Ofensiva",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"5913": {
+"nome": "Sobrevivência",
+"tipo": 8,
+"qual": 0,
+"max": 0,
+"pos": null
+},
+"6001": {
+"nome": "Semente de Lótus de Jade",
+"tipo": 19,
+"qual": 2,
+"max": 1,
+"pos": null
+},
+"6002": {
+"nome": "Semente de Lingzhi Nove Coroas",
+"tipo": 19,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"6003": {
+"nome": "Semente de Fungo Cabeça-de-Macaco",
+"tipo": 19,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"6004": {
+"nome": "Semente da Flor de Jade Aromática",
+"tipo": 19,
+"qual": 2,
+"max": 1,
+"pos": null
+},
+"6005": {
+"nome": "Semente da Campânula Flamejante",
+"tipo": 19,
+"qual": 2,
+"max": 1,
+"pos": null
+},
+"6006": {
+"nome": "Semente da Árvore Perolada",
+"tipo": 19,
+"qual": 2,
+"max": 1,
+"pos": null
+},
+"6007": {
+"nome": "Semente da Pera Celestial",
+"tipo": 19,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"6012": {
+"nome": "Semente de Alcaçuz",
+"tipo": 19,
+"qual": 2,
+"max": 1,
+"pos": null
+},
+"6015": {
+"nome": "Semente da Tâmara Ardente",
+"tipo": 19,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"6016": {
+"nome": "Semente de Ginseng Milenar",
+"tipo": 19,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"6017": {
+"nome": "Semente de Gentiana",
+"tipo": 19,
+"qual": 2,
+"max": 1,
+"pos": null
+},
+"6018": {
+"nome": "Semente de Lótus Dourado",
+"tipo": 19,
+"qual": 2,
+"max": 1,
+"pos": null
+},
+"8011": {
+"nome": "Guangmou",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8012": {
+"nome": "Baw-Li-Guhh-Lang",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8013": {
+"nome": "Assombração Perambulante",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8014": {
+"nome": "Governador Rato",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8015": {
+"nome": "Taoísta do Olho Ensanguentado",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8017": {
+"nome": "Acólito do Tigre",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8020": {
+"nome": "Vazio Negativo",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8022": {
+"nome": "Morcego Apramāṇa",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8024": {
+"nome": "Impuro",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8025": {
+"nome": "Branco Negativo",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8026": {
+"nome": "Aptidão Negativa",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8027": {
+"nome": "Comandante Besouro",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8028": {
+"nome": "Carrapato Marionete",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8029": {
+"nome": "Brilho Verdejante",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8030": {
+"nome": "Príncipe Escorpião",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8031": {
+"nome": "Guai Quilópode",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8032": {
+"nome": "Por Cima, Por Baixo",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8033": {
+"nome": "Pai das Pedras",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8034": {
+"nome": "Rakshasa Terrestre",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8035": {
+"nome": "Tesouro da Tartaruga",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8036": {
+"nome": "Chefe de Basalto",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8037": {
+"nome": "Vanguarda de Basalto",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8038": {
+"nome": "Verme Encouraçado Ancião",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8039": {
+"nome": "Mãe Chamusca",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8040": {
+"nome": "Guai Velho Ginseng",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8041": {
+"nome": "Mulher Fungo",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8042": {
+"nome": "Fungumano",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8061": {
+"nome": "Lobo Assassino",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8062": {
+"nome": "Tigre Louco",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8063": {
+"nome": "Segundo Príncipe Rato",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8064": {
+"nome": "Rato da Guarda Imperial",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8065": {
+"nome": "Ossada Lanceira",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8066": {
+"nome": "Sargento Civeta",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8067": {
+"nome": "Morcego Ágil",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8068": {
+"nome": "Pedregante",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8069": {
+"nome": "Arqueiro Rato",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8070": {
+"nome": "Lobo Terrestre",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8071": {
+"nome": "Eremita Falcão",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8072": {
+"nome": "Yaksha Ruivo",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8073": {
+"nome": "Monge com Lâmina",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8074": {
+"nome": "Vajra de Argila",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8075": {
+"nome": "Yaksha Escravizado",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8076": {
+"nome": "Patrulheiro da Montanha",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8077": {
+"nome": "Corvo Vidente",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8078": {
+"nome": "Capitão Besouro",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8079": {
+"nome": "Guai Libélula",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8081": {
+"nome": "Aranha Marionete",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8083": {
+"nome": "Comissário Ofídico",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8084": {
+"nome": "Herborista Ofídico",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8085": {
+"nome": "Segura-Lanternas",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8086": {
+"nome": "Aparição Chamuscada",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8087": {
+"nome": "Governador Touro",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8088": {
+"nome": "Nebulosa Enevoada, Nuvem Nebulosa",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8092": {
+"nome": "Guai Lingzhi dos Nove Chapéus",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8111": {
+"nome": "Guangmou",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8112": {
+"nome": "Baw-Li-Guhh-Lang",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8113": {
+"nome": "Assombração Perambulante",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8114": {
+"nome": "Governador Rato",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8115": {
+"nome": "Taoísta do Olho Ensanguentado",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8117": {
+"nome": "Acólito do Tigre",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8120": {
+"nome": "Vazio Negativo",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8122": {
+"nome": "Morcego Apramāṇa",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8124": {
+"nome": "Impuro",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8125": {
+"nome": "Branco Negativo",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8126": {
+"nome": "Aptidão Negativa",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8127": {
+"nome": "Comandante Besouro",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8128": {
+"nome": "Carrapato Marionete",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8129": {
+"nome": "Brilho Verdejante",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8130": {
+"nome": "Príncipe Escorpião",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8131": {
+"nome": "Guai Quilópode",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8132": {
+"nome": "Por Cima, Por Baixo",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8133": {
+"nome": "Pai das Pedras",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8134": {
+"nome": "Rakshasa Terrestre",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8135": {
+"nome": "Tesouro da Tartaruga",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8136": {
+"nome": "Chefe de Basalto",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8137": {
+"nome": "Vanguarda de Basalto",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8138": {
+"nome": "Verme Encouraçado Ancião",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8139": {
+"nome": "Mãe Chamusca",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8140": {
+"nome": "Guai Velho Ginseng",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8141": {
+"nome": "Mulher Fungo",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8142": {
+"nome": "Fungumano",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8161": {
+"nome": "Lobo Assassino",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8162": {
+"nome": "Tigre Louco",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8163": {
+"nome": "Segundo Príncipe Rato",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8164": {
+"nome": "Rato da Guarda Imperial",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8165": {
+"nome": "Ossada Lanceira",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8166": {
+"nome": "Sargento Civeta",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8167": {
+"nome": "Morcego Ágil",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8168": {
+"nome": "Pedregante",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8169": {
+"nome": "Arqueiro Rato",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8170": {
+"nome": "Lobo Terrestre",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8171": {
+"nome": "Eremita Falcão",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8172": {
+"nome": "Yaksha Ruivo",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8173": {
+"nome": "Monge com Lâmina",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8174": {
+"nome": "Vajra de Argila",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8175": {
+"nome": "Yaksha Escravizado",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8176": {
+"nome": "Patrulheiro da Montanha",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8177": {
+"nome": "Corvo Vidente",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8178": {
+"nome": "Capitão Besouro",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8179": {
+"nome": "Guai Libélula",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8181": {
+"nome": "Aranha Marionete",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8183": {
+"nome": "Comissário Ofídico",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8184": {
+"nome": "Herborista Ofídico",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8185": {
+"nome": "Segura-Lanternas",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8186": {
+"nome": "Aparição Chamuscada",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8187": {
+"nome": "Governador Touro",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8188": {
+"nome": "Nebulosa Enevoada, Nuvem Nebulosa",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8192": {
+"nome": "Guai Lingzhi dos Nove Chapéus",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8211": {
+"nome": "Guangmou",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8212": {
+"nome": "Baw-Li-Guhh-Lang",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8213": {
+"nome": "Assombração Perambulante",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8214": {
+"nome": "Governador Rato",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8215": {
+"nome": "Taoísta do Olho Ensanguentado",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8217": {
+"nome": "Acólito do Tigre",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8220": {
+"nome": "Vazio Negativo",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8222": {
+"nome": "Morcego Apramāṇa",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8224": {
+"nome": "Impuro",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8225": {
+"nome": "Branco Negativo",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8226": {
+"nome": "Aptidão Negativa",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8227": {
+"nome": "Comandante Besouro",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8228": {
+"nome": "Carrapato Marionete",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8229": {
+"nome": "Brilho Verdejante",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8230": {
+"nome": "Príncipe Escorpião",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8231": {
+"nome": "Guai Quilópode",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8232": {
+"nome": "Por Cima, Por Baixo",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8233": {
+"nome": "Pai das Pedras",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8234": {
+"nome": "Rakshasa Terrestre",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8235": {
+"nome": "Tesouro da Tartaruga",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8236": {
+"nome": "Chefe de Basalto",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8237": {
+"nome": "Vanguarda de Basalto",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8238": {
+"nome": "Verme Encouraçado Ancião",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8239": {
+"nome": "Mãe Chamusca",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8240": {
+"nome": "Guai Velho Ginseng",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8241": {
+"nome": "Mulher Fungo",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8242": {
+"nome": "Fungumano",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8261": {
+"nome": "Lobo Assassino",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8262": {
+"nome": "Tigre Louco",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8263": {
+"nome": "Segundo Príncipe Rato",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8264": {
+"nome": "Rato da Guarda Imperial",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8265": {
+"nome": "Ossada Lanceira",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8266": {
+"nome": "Sargento Civeta",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8267": {
+"nome": "Morcego Ágil",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8268": {
+"nome": "Pedregante",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8269": {
+"nome": "Arqueiro Rato",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8270": {
+"nome": "Lobo Terrestre",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8271": {
+"nome": "Eremita Falcão",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8272": {
+"nome": "Yaksha Ruivo",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8273": {
+"nome": "Monge com Lâmina",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8274": {
+"nome": "Vajra de Argila",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8275": {
+"nome": "Yaksha Escravizado",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8276": {
+"nome": "Patrulheiro da Montanha",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8277": {
+"nome": "Corvo Vidente",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8278": {
+"nome": "Capitão Besouro",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8279": {
+"nome": "Guai Libélula",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8281": {
+"nome": "Aranha Marionete",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8283": {
+"nome": "Comissário Ofídico",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8284": {
+"nome": "Herborista Ofídico",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8285": {
+"nome": "Segura-Lanternas",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8286": {
+"nome": "Aparição Chamuscada",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8287": {
+"nome": "Governador Touro",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8288": {
+"nome": "Nebulosa Enevoada, Nuvem Nebulosa",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8292": {
+"nome": "Guai Lingzhi dos Nove Chapéus",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8311": {
+"nome": "Guangmou",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8312": {
+"nome": "Baw-Li-Guhh-Lang",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8313": {
+"nome": "Assombração Perambulante",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8314": {
+"nome": "Governador Rato",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8315": {
+"nome": "Taoísta do Olho Ensanguentado",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8317": {
+"nome": "Acólito do Tigre",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8320": {
+"nome": "Vazio Negativo",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8322": {
+"nome": "Morcego Apramāṇa",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8324": {
+"nome": "Impuro",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8325": {
+"nome": "Branco Negativo",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8326": {
+"nome": "Aptidão Negativa",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8327": {
+"nome": "Comandante Besouro",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8328": {
+"nome": "Carrapato Marionete",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8329": {
+"nome": "Brilho Verdejante",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8330": {
+"nome": "Príncipe Escorpião",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8331": {
+"nome": "Guai Quilópode",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8332": {
+"nome": "Por Cima, Por Baixo",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8333": {
+"nome": "Pai das Pedras",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8334": {
+"nome": "Rakshasa Terrestre",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8335": {
+"nome": "Tesouro da Tartaruga",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8336": {
+"nome": "Chefe de Basalto",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8337": {
+"nome": "Vanguarda de Basalto",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8338": {
+"nome": "Verme Encouraçado Ancião",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8339": {
+"nome": "Mãe Chamusca",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8340": {
+"nome": "Guai Velho Ginseng",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8341": {
+"nome": "Mulher Fungo",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8342": {
+"nome": "Fungumano",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8361": {
+"nome": "Lobo Assassino",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8362": {
+"nome": "Tigre Louco",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8363": {
+"nome": "Segundo Príncipe Rato",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8364": {
+"nome": "Rato da Guarda Imperial",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8365": {
+"nome": "Ossada Lanceira",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8366": {
+"nome": "Sargento Civeta",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8367": {
+"nome": "Morcego Ágil",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8368": {
+"nome": "Pedregante",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8369": {
+"nome": "Arqueiro Rato",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8370": {
+"nome": "Lobo Terrestre",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8371": {
+"nome": "Eremita Falcão",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8372": {
+"nome": "Yaksha Ruivo",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8373": {
+"nome": "Monge com Lâmina",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8374": {
+"nome": "Vajra de Argila",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8375": {
+"nome": "Yaksha Escravizado",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8376": {
+"nome": "Patrulheiro da Montanha",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8377": {
+"nome": "Corvo Vidente",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8378": {
+"nome": "Capitão Besouro",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8379": {
+"nome": "Guai Libélula",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8381": {
+"nome": "Aranha Marionete",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8383": {
+"nome": "Comissário Ofídico",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8384": {
+"nome": "Herborista Ofídico",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8385": {
+"nome": "Segura-Lanternas",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8386": {
+"nome": "Aparição Chamuscada",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8387": {
+"nome": "Governador Touro",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8388": {
+"nome": "Nebulosa Enevoada, Nuvem Nebulosa",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8392": {
+"nome": "Guai Lingzhi dos Nove Chapéus",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8411": {
+"nome": "Guangmou",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8412": {
+"nome": "Baw-Li-Guhh-Lang",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8413": {
+"nome": "Assombração Perambulante",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8414": {
+"nome": "Governador Rato",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8415": {
+"nome": "Taoísta do Olho Ensanguentado",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8417": {
+"nome": "Acólito do Tigre",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8420": {
+"nome": "Vazio Negativo",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8422": {
+"nome": "Morcego Apramāṇa",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8424": {
+"nome": "Impuro",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8425": {
+"nome": "Branco Negativo",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8426": {
+"nome": "Aptidão Negativa",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8427": {
+"nome": "Comandante Besouro",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8428": {
+"nome": "Carrapato Marionete",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8429": {
+"nome": "Brilho Verdejante",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8430": {
+"nome": "Príncipe Escorpião",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8431": {
+"nome": "Guai Quilópode",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8432": {
+"nome": "Por Cima, Por Baixo",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8433": {
+"nome": "Pai das Pedras",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8434": {
+"nome": "Rakshasa Terrestre",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8435": {
+"nome": "Tesouro da Tartaruga",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8436": {
+"nome": "Chefe de Basalto",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8437": {
+"nome": "Vanguarda de Basalto",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8438": {
+"nome": "Verme Encouraçado Ancião",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8439": {
+"nome": "Mãe Chamusca",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8440": {
+"nome": "Guai Velho Ginseng",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8441": {
+"nome": "Mulher Fungo",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8442": {
+"nome": "Fungumano",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8461": {
+"nome": "Lobo Assassino",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8462": {
+"nome": "Tigre Louco",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8463": {
+"nome": "Segundo Príncipe Rato",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8464": {
+"nome": "Rato da Guarda Imperial",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8465": {
+"nome": "Ossada Lanceira",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8466": {
+"nome": "Sargento Civeta",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8467": {
+"nome": "Morcego Ágil",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8468": {
+"nome": "Pedregante",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8469": {
+"nome": "Arqueiro Rato",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8470": {
+"nome": "Lobo Terrestre",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8471": {
+"nome": "Eremita Falcão",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8472": {
+"nome": "Yaksha Ruivo",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8473": {
+"nome": "Monge com Lâmina",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8474": {
+"nome": "Vajra de Argila",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8475": {
+"nome": "Yaksha Escravizado",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8476": {
+"nome": "Patrulheiro da Montanha",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8477": {
+"nome": "Corvo Vidente",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8478": {
+"nome": "Capitão Besouro",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8479": {
+"nome": "Guai Libélula",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8481": {
+"nome": "Aranha Marionete",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8483": {
+"nome": "Comissário Ofídico",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8484": {
+"nome": "Herborista Ofídico",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8485": {
+"nome": "Segura-Lanternas",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8486": {
+"nome": "Aparição Chamuscada",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8487": {
+"nome": "Governador Touro",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8488": {
+"nome": "Nebulosa Enevoada, Nuvem Nebulosa",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8492": {
+"nome": "Guai Lingzhi dos Nove Chapéus",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8511": {
+"nome": "Guangmou",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8512": {
+"nome": "Baw-Baw-Lang-Lang",
+"tipo": 18,
+"qual": 6,
+"max": 1,
+"pos": null
+},
+"8513": {
+"nome": "Assombração Perambulante",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8514": {
+"nome": "Governador Rato",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8515": {
+"nome": "Taoísta do Olho Ensanguentado",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8517": {
+"nome": "Acólito do Tigre",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8520": {
+"nome": "Vazio Negativo",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8522": {
+"nome": "Morcego Apramāṇa",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8524": {
+"nome": "Impuro",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8525": {
+"nome": "Branco Negativo",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8526": {
+"nome": "Aptidão Negativa",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8527": {
+"nome": "Comandante Besouro",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8528": {
+"nome": "Carrapato Marionete",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8529": {
+"nome": "Brilho Verdejante",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8530": {
+"nome": "Príncipe Escorpião",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8531": {
+"nome": "Guai Quilópode",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8532": {
+"nome": "Por Cima, Por Baixo",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8533": {
+"nome": "Pai das Pedras",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8534": {
+"nome": "Rakshasa Terrestre",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8535": {
+"nome": "Tesouro da Tartaruga",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8536": {
+"nome": "Chefe de Basalto",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8537": {
+"nome": "Vanguarda de Basalto",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8538": {
+"nome": "Verme Encouraçado Ancião",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8539": {
+"nome": "Mãe Chamusca",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8540": {
+"nome": "Guai Velho Ginseng",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8541": {
+"nome": "Mulher Fungo",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8542": {
+"nome": "Fungumano",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8561": {
+"nome": "Lobo Assassino",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8562": {
+"nome": "Tigre Louco",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8563": {
+"nome": "Segundo Príncipe Rato",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8564": {
+"nome": "Rato da Guarda Imperial",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8565": {
+"nome": "Ossada Lanceira",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8566": {
+"nome": "Sargento Civeta",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8567": {
+"nome": "Morcego Ágil",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8568": {
+"nome": "Pedregante",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8569": {
+"nome": "Arqueiro Rato",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8570": {
+"nome": "Lobo Terrestre",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8571": {
+"nome": "Eremita Falcão",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8572": {
+"nome": "Yaksha Ruivo",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8573": {
+"nome": "Monge com Lâmina",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8574": {
+"nome": "Vajra de Argila",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8575": {
+"nome": "Yaksha Escravizado",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8576": {
+"nome": "Patrulheiro da Montanha",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8577": {
+"nome": "Corvo Vidente",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8578": {
+"nome": "Capitão Besouro",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8579": {
+"nome": "Guai Libélula",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8581": {
+"nome": "Aranha Marionete",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8583": {
+"nome": "Comissário Ofídico",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8584": {
+"nome": "Herborista Ofídico",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8585": {
+"nome": "Segura-Lanternas",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8586": {
+"nome": "Aparição Chamuscada",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8587": {
+"nome": "Governador Touro",
+"tipo": 18,
+"qual": 3,
+"max": 1,
+"pos": null
+},
+"8588": {
+"nome": "Nebulosa Enevoada, Nuvem Nebulosa",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8592": {
+"nome": "Guai Lingzhi dos Nove Chapéus",
+"tipo": 18,
+"qual": 4,
+"max": 1,
+"pos": null
+},
+"8595": {
+"nome": "Sapo de Gelo",
+"tipo": 18,
+"qual": 6,
+"max": 1,
+"pos": null
+},
+"8596": {
+"nome": "Sapo de Fogo",
+"tipo": 18,
+"qual": 6,
+"max": 1,
+"pos": null
+},
+"8597": {
+"nome": "Sapo de Veneno",
+"tipo": 18,
+"qual": 6,
+"max": 1,
+"pos": null
+},
+"8598": {
+"nome": "Sapo de Trovão",
+"tipo": 18,
+"qual": 6,
+"max": 1,
+"pos": null
+},
+"8599": {
+"nome": "Sapo de Pedra",
+"tipo": 18,
+"qual": 6,
+"max": 1,
+"pos": null
+},
+"10101": {
+"nome": "Acessório de Cabeça Antigo",
+"tipo": 6,
+"qual": 1,
+"max": 1,
+"pos": 0
+},
+"10102": {
+"nome": "Robe de Monge Antigo",
+"tipo": 6,
+"qual": 1,
+"max": 1,
+"pos": 1
+},
+"10103": {
+"nome": "Braçadeiras Antigas",
+"tipo": 6,
+"qual": 1,
+"max": 1,
+"pos": 2
+},
+"10104": {
+"nome": "Faixas de Perna Antigas",
+"tipo": 6,
+"qual": 1,
+"max": 1,
+"pos": 3
+},
+"10202": {
+"nome": "Tanga de Couro de Tigre",
+"tipo": 6,
+"qual": 1,
+"max": 1,
+"pos": 1
+},
+"10203": {
+"nome": "Faixas de Pulso de Algodão",
+"tipo": 6,
+"qual": 1,
+"max": 1,
+"pos": 2
+},
+"10204": {
+"nome": "Faixas de Perna de Algodão",
+"tipo": 6,
+"qual": 1,
+"max": 1,
+"pos": 3
+},
+"10302": {
+"nome": "Robe de Batalha de Escama de Serpente",
+"tipo": 6,
+"qual": 2,
+"max": 1,
+"pos": 1
+},
+"10303": {
+"nome": "Braçadeiras de Escama de Serpente",
+"tipo": 6,
+"qual": 2,
+"max": 1,
+"pos": 2
+},
+"10304": {
+"nome": "Perneiras de Escama de Serpente",
+"tipo": 6,
+"qual": 2,
+"max": 1,
+"pos": 3
+},
+"10312": {
+"nome": "Robe de Batalha de Escama de Serpente",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 1
+},
+"10313": {
+"nome": "Braçadeiras de Escama de Serpente",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 2
+},
+"10314": {
+"nome": "Perneiras de Escama de Serpente",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 3
+},
+"10322": {
+"nome": "Robe de Batalha de Escama de Serpente",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 1
+},
+"10323": {
+"nome": "Braçadeiras de Escama de Serpente",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 2
+},
+"10324": {
+"nome": "Perneiras de Escama de Serpente",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 3
+},
+"10332": {
+"nome": "Robe de Batalha de Escama de Serpente",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 1
+},
+"10333": {
+"nome": "Braçadeiras de Escama de Serpente",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 2
+},
+"10334": {
+"nome": "Perneiras de Escama de Serpente",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 3
+},
+"10342": {
+"nome": "Robe de Batalha de Escama de Serpente",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 1
+},
+"10343": {
+"nome": "Braçadeiras de Escama de Serpente",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 2
+},
+"10344": {
+"nome": "Perneiras de Escama de Serpente",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 3
+},
+"10401": {
+"nome": "Faixa do Peregrino",
+"tipo": 6,
+"qual": 2,
+"max": 1,
+"pos": 0
+},
+"10402": {
+"nome": "Traje do Peregrino",
+"tipo": 6,
+"qual": 2,
+"max": 1,
+"pos": 1
+},
+"10403": {
+"nome": "Faixas de Pulso do Peregrino",
+"tipo": 6,
+"qual": 2,
+"max": 1,
+"pos": 2
+},
+"10404": {
+"nome": "Faixas de Perna do Peregrino",
+"tipo": 6,
+"qual": 2,
+"max": 1,
+"pos": 3
+},
+"10411": {
+"nome": "Faixa do Peregrino",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 0
+},
+"10412": {
+"nome": "Traje do Peregrino",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 1
+},
+"10413": {
+"nome": "Faixas de Pulso do Peregrino",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 2
+},
+"10414": {
+"nome": "Faixas de Perna do Peregrino",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 3
+},
+"10421": {
+"nome": "Faixa do Peregrino",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 0
+},
+"10422": {
+"nome": "Traje do Peregrino",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 1
+},
+"10423": {
+"nome": "Faixas de Pulso do Peregrino",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 2
+},
+"10424": {
+"nome": "Faixas de Perna do Peregrino",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 3
+},
+"10431": {
+"nome": "Faixa do Peregrino",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 0
+},
+"10432": {
+"nome": "Traje do Peregrino",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 1
+},
+"10433": {
+"nome": "Faixas de Pulso do Peregrino",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 2
+},
+"10434": {
+"nome": "Faixas de Perna do Peregrino",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 3
+},
+"10441": {
+"nome": "Faixa do Peregrino",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 0
+},
+"10442": {
+"nome": "Traje do Peregrino",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 1
+},
+"10443": {
+"nome": "Faixas de Pulso do Peregrino",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 2
+},
+"10444": {
+"nome": "Faixas de Perna do Peregrino",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 3
+},
+"10501": {
+"nome": "Coroa de Cauda de Feng de Ouro",
+"tipo": 6,
+"qual": 1,
+"max": 1,
+"pos": 0
+},
+"10502": {
+"nome": "Armadura Suozi Dourada",
+"tipo": 6,
+"qual": 1,
+"max": 1,
+"pos": 1
+},
+"10503": {
+"nome": "Braçadeiras Loong Dian-Cui",
+"tipo": 6,
+"qual": 1,
+"max": 1,
+"pos": 2
+},
+"10504": {
+"nome": "Marcha-nuvens de Seda de Lótus",
+"tipo": 6,
+"qual": 1,
+"max": 1,
+"pos": 3
+},
+"10602": {
+"nome": "Robe de Batalha Ocre",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 1
+},
+"10603": {
+"nome": "Braçadeira Ocre",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 2
+},
+"10604": {
+"nome": "Grevas Ocre",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 3
+},
+"10612": {
+"nome": "Robe de Batalha Ocre",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 1
+},
+"10613": {
+"nome": "Braçadeira Ocre",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 2
+},
+"10614": {
+"nome": "Grevas Ocre",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 3
+},
+"10622": {
+"nome": "Robe de Batalha Ocre",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 1
+},
+"10623": {
+"nome": "Braçadeira Ocre",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 2
+},
+"10624": {
+"nome": "Grevas Ocre",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 3
+},
+"10701": {
+"nome": "Máscara Yaksha do Ultraje",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 0
+},
+"10702": {
+"nome": "Camisa Bordada do Ultraje",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 1
+},
+"10703": {
+"nome": "Braçadeiras Yaksha do Ultraje",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 2
+},
+"10704": {
+"nome": "Grevas Yaksha do Ultraje",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 3
+},
+"10711": {
+"nome": "Máscara Yaksha do Ultraje",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 0
+},
+"10712": {
+"nome": "Camisa Bordada do Ultraje",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 1
+},
+"10713": {
+"nome": "Braçadeiras Yaksha do Ultraje",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 2
+},
+"10714": {
+"nome": "Grevas Yaksha do Ultraje",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 3
+},
+"10802": {
+"nome": "Robe de Batalha Escama de Loong",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 1
+},
+"10803": {
+"nome": "Braçadeira Escama de Loong",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 2
+},
+"10804": {
+"nome": "Grevas Escama de Loong",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 3
+},
+"10812": {
+"nome": "Robe de Batalha Escama de Loong",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 1
+},
+"10813": {
+"nome": "Braçadeira Escama de Loong",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 2
+},
+"10814": {
+"nome": "Grevas Escama de Loong",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 3
+},
+"10822": {
+"nome": "Robe de Batalha Escama de Loong",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 1
+},
+"10823": {
+"nome": "Braçadeira Escama de Loong",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 2
+},
+"10824": {
+"nome": "Grevas Escama de Loong",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 3
+},
+"10902": {
+"nome": "Robe de Seda Ourébano",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 1
+},
+"10903": {
+"nome": "Braçadeira Ourébano",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 2
+},
+"10904": {
+"nome": "Perneiras Ourébano",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 3
+},
+"10912": {
+"nome": "Robe de Seda Ourébano",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 1
+},
+"10913": {
+"nome": "Braçadeira Ourébano",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 2
+},
+"10914": {
+"nome": "Perneiras Ourébano",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 3
+},
+"10922": {
+"nome": "Robe de Seda Ourébano",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 1
+},
+"10923": {
+"nome": "Braçadeira Ourébano",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 2
+},
+"10924": {
+"nome": "Perneiras Ourébano",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 3
+},
+"10932": {
+"nome": "Robe de Seda Ourébano",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 1
+},
+"10933": {
+"nome": "Braçadeira Ourébano",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 2
+},
+"10934": {
+"nome": "Perneiras Ourébano",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 3
+},
+"11001": {
+"nome": "Máscara Dourada da Fúria",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 0
+},
+"11002": {
+"nome": "Camisa Bordada Dourada",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 1
+},
+"11003": {
+"nome": "Braçadeira Dourada",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 2
+},
+"11004": {
+"nome": "Grevas Douradas",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 3
+},
+"11011": {
+"nome": "Máscara Dourada da Fúria",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 0
+},
+"11012": {
+"nome": "Camisa Bordada Dourada",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 1
+},
+"11013": {
+"nome": "Braçadeira Dourada",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 2
+},
+"11014": {
+"nome": "Grevas Douradas",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 3
+},
+"11201": {
+"nome": "Máscara da Fera Antivendaval",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 0
+},
+"11202": {
+"nome": "Armadura de Mandíbula de Fera Antivendaval",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 1
+},
+"11203": {
+"nome": "Braçadeiras Antivendaval",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 2
+},
+"11204": {
+"nome": "Grevas Antivendaval",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 3
+},
+"11211": {
+"nome": "Máscara da Fera Antivendaval",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 0
+},
+"11212": {
+"nome": "Armadura de Mandíbula de Fera Antivendaval",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 1
+},
+"11213": {
+"nome": "Braçadeiras Antivendaval",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 2
+},
+"11214": {
+"nome": "Grevas Antivendaval",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 3
+},
+"11221": {
+"nome": "Máscara da Fera Antivendaval",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 0
+},
+"11222": {
+"nome": "Armadura de Mandíbula de Fera Antivendaval",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 1
+},
+"11223": {
+"nome": "Braçadeiras Antivendaval",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 2
+},
+"11224": {
+"nome": "Grevas Antivendaval",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 3
+},
+"11231": {
+"nome": "Máscara da Fera Antivendaval",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 0
+},
+"11232": {
+"nome": "Armadura de Mandíbula de Fera Antivendaval",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 1
+},
+"11233": {
+"nome": "Braçadeiras Antivendaval",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 2
+},
+"11234": {
+"nome": "Grevas Antivendaval",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 3
+},
+"11301": {
+"nome": "Máscara Quebrada Impura",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 0
+},
+"11302": {
+"nome": "Armadura Impura Loong",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 1
+},
+"11303": {
+"nome": "Manoplas Impuras",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 2
+},
+"11304": {
+"nome": "Grevas Impuras",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 3
+},
+"11311": {
+"nome": "Máscara Quebrada Impura",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 0
+},
+"11312": {
+"nome": "Armadura Impura Loong",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 1
+},
+"11313": {
+"nome": "Manoplas Impuras",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 2
+},
+"11314": {
+"nome": "Grevas Impuras",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 3
+},
+"11401": {
+"nome": "Chapéu Quilópode da Transcendência",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 0
+},
+"11402": {
+"nome": "Armadura Qiang-Jin Quilópode",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 1
+},
+"11403": {
+"nome": "Braçadeiras Pontudas Quilópodes",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 2
+},
+"11404": {
+"nome": "Perneiras Quilópodes da Transcendência",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 3
+},
+"11411": {
+"nome": "Chapéu Quilópode da Transcendência",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 0
+},
+"11412": {
+"nome": "Armadura Qiang-Jin Quilópode",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 1
+},
+"11413": {
+"nome": "Braçadeiras Pontudas Quilópodes",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 2
+},
+"11414": {
+"nome": "Perneiras Quilópodes da Transcendência",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 3
+},
+"11501": {
+"nome": "Máscara de Ópera Nuo",
+"tipo": 6,
+"qual": 2,
+"max": 1,
+"pos": 0
+},
+"11502": {
+"nome": "Armadura de Esmolas de Ópera Nuo",
+"tipo": 6,
+"qual": 2,
+"max": 1,
+"pos": 1
+},
+"11503": {
+"nome": "Braçadeiras de Couro de Ópera Nuo",
+"tipo": 6,
+"qual": 2,
+"max": 1,
+"pos": 2
+},
+"11504": {
+"nome": "Botas de Ópera Nuo",
+"tipo": 6,
+"qual": 2,
+"max": 1,
+"pos": 3
+},
+"11511": {
+"nome": "Máscara de Ópera Nuo",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 0
+},
+"11512": {
+"nome": "Armadura de Esmolas de Ópera Nuo",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 1
+},
+"11513": {
+"nome": "Braçadeiras de Couro de Ópera Nuo",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 2
+},
+"11514": {
+"nome": "Botas de Ópera Nuo",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 3
+},
+"11521": {
+"nome": "Máscara de Ópera Nuo",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 0
+},
+"11522": {
+"nome": "Armadura de Esmolas de Ópera Nuo",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 1
+},
+"11523": {
+"nome": "Braçadeiras de Couro de Ópera Nuo",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 2
+},
+"11524": {
+"nome": "Botas de Ópera Nuo",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 3
+},
+"11531": {
+"nome": "Máscara de Ópera Nuo",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 0
+},
+"11532": {
+"nome": "Armadura de Esmolas de Ópera Nuo",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 1
+},
+"11533": {
+"nome": "Braçadeiras de Couro de Ópera Nuo",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 2
+},
+"11534": {
+"nome": "Botas de Ópera Nuo",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 3
+},
+"11541": {
+"nome": "Máscara de Ópera Nuo",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 0
+},
+"11542": {
+"nome": "Armadura de Esmolas de Ópera Nuo",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 1
+},
+"11543": {
+"nome": "Braçadeiras de Couro de Ópera Nuo",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 2
+},
+"11544": {
+"nome": "Botas de Ópera Nuo",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 3
+},
+"11601": {
+"nome": "Máscara do Rei Touro",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 0
+},
+"11602": {
+"nome": "Armadura Shan Wen do Rei Touro",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 1
+},
+"11603": {
+"nome": "Braçadeiras do Rei Touro",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 2
+},
+"11604": {
+"nome": "Grevas do Rei Touro",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 3
+},
+"11701": {
+"nome": "Máscara Primata de Bronze",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 0
+},
+"11702": {
+"nome": "Robe de Batalha Brocado de Bronze",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 1
+},
+"11703": {
+"nome": "Braçadeira de Bronze",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 2
+},
+"11704": {
+"nome": "Botas de Bronze",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 3
+},
+"11711": {
+"nome": "Máscara Primata de Bronze",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 0
+},
+"11712": {
+"nome": "Robe de Batalha Brocado de Bronze",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 1
+},
+"11713": {
+"nome": "Braçadeira de Bronze",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 2
+},
+"11714": {
+"nome": "Botas de Bronze",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 3
+},
+"11721": {
+"nome": "Máscara Primata de Bronze",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 0
+},
+"11722": {
+"nome": "Robe de Batalha Brocado de Bronze",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 1
+},
+"11723": {
+"nome": "Braçadeira de Bronze",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 2
+},
+"11724": {
+"nome": "Botas de Bronze",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 3
+},
+"11731": {
+"nome": "Máscara Primata de Bronze",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 0
+},
+"11732": {
+"nome": "Robe de Batalha Brocado de Bronze",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 1
+},
+"11733": {
+"nome": "Braçadeira de Bronze",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 2
+},
+"11734": {
+"nome": "Botas de Bronze",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 3
+},
+"11801": {
+"nome": "Elmo do Chifre de Ferro",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 0
+},
+"11802": {
+"nome": "Armadura Férrea",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 1
+},
+"11803": {
+"nome": "Manoplas Férreas",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 2
+},
+"11804": {
+"nome": "Grevas Férreas",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 3
+},
+"11811": {
+"nome": "Elmo do Chifre de Ferro",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 0
+},
+"11812": {
+"nome": "Armadura Férrea",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 1
+},
+"11813": {
+"nome": "Manoplas Férreas",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 2
+},
+"11814": {
+"nome": "Grevas Férreas",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 3
+},
+"11901": {
+"nome": "Chapéu de Inseto Monástico",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 0
+},
+"11903": {
+"nome": "Braçadeiras Pontudas de Inseto",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 2
+},
+"11904": {
+"nome": "Perneiras Pontudas de Inseto",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 3
+},
+"11911": {
+"nome": "Chapéu de Inseto Monástico",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 0
+},
+"11912": {
+"nome": "Armadura Artrópode do Ferrão Venenoso",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 1
+},
+"11913": {
+"nome": "Braçadeiras Pontudas de Inseto",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 2
+},
+"11914": {
+"nome": "Perneiras Pontudas de Inseto",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 3
+},
+"11921": {
+"nome": "Chapéu de Inseto Monástico",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 0
+},
+"11922": {
+"nome": "Armadura Artrópode do Ferrão Venenoso",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 1
+},
+"11923": {
+"nome": "Braçadeiras Pontudas de Inseto",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 2
+},
+"11924": {
+"nome": "Perneiras Pontudas de Inseto",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 3
+},
+"12001": {
+"nome": "Coroa de Cauda de Feng de Ouro",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 0
+},
+"12002": {
+"nome": "Armadura Suozi Dourada",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 1
+},
+"12003": {
+"nome": "Braçadeiras Loong Dian-Cui",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 2
+},
+"12004": {
+"nome": "Marcha-nuvens de Seda de Lótus",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 3
+},
+"12101": {
+"nome": "Coroa das Três Colinas",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 0
+},
+"12201": {
+"nome": "Cabeça de Leão da Opulência",
+"tipo": 6,
+"qual": 2,
+"max": 1,
+"pos": 0
+},
+"12202": {
+"nome": "Robe de Seda Vermelha da Opulência",
+"tipo": 6,
+"qual": 2,
+"max": 1,
+"pos": 1
+},
+"12203": {
+"nome": "Braçadeira da Opulência",
+"tipo": 6,
+"qual": 2,
+"max": 1,
+"pos": 2
+},
+"12204": {
+"nome": "Botas da Opulência",
+"tipo": 6,
+"qual": 2,
+"max": 1,
+"pos": 3
+},
+"12211": {
+"nome": "Cabeça de Leão da Opulência",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 0
+},
+"12212": {
+"nome": "Robe de Seda Vermelha da Opulência",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 1
+},
+"12213": {
+"nome": "Braçadeira da Opulência",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 2
+},
+"12214": {
+"nome": "Botas da Opulência",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 3
+},
+"12221": {
+"nome": "Cabeça de Leão da Opulência",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 0
+},
+"12222": {
+"nome": "Robe de Seda Vermelha da Opulência",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 1
+},
+"12223": {
+"nome": "Braçadeira da Opulência",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 2
+},
+"12224": {
+"nome": "Botas da Opulência",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 3
+},
+"12231": {
+"nome": "Cabeça de Leão da Opulência",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 0
+},
+"12232": {
+"nome": "Robe de Seda Vermelha da Opulência",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 1
+},
+"12233": {
+"nome": "Braçadeira da Opulência",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 2
+},
+"12234": {
+"nome": "Botas da Opulência",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 3
+},
+"12241": {
+"nome": "Cabeça de Leão da Opulência",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 0
+},
+"12242": {
+"nome": "Robe de Seda Vermelha da Opulência",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 1
+},
+"12243": {
+"nome": "Braçadeira da Opulência",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 2
+},
+"12244": {
+"nome": "Botas da Opulência",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 3
+},
+"15001": {
+"nome": "Bastão da Nuvem de Bronze",
+"tipo": 6,
+"qual": 2,
+"max": 1,
+"pos": 5
+},
+"15002": {
+"nome": "Jingubang",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 5
+},
+"15003": {
+"nome": "Bastão da Dupla Serpente",
+"tipo": 6,
+"qual": 2,
+"max": 1,
+"pos": 5
+},
+"15004": {
+"nome": "Bastão de Urso do Vento",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 5
+},
+"15005": {
+"nome": "Bastão de Salgueiro",
+"tipo": 6,
+"qual": 1,
+"max": 1,
+"pos": 5
+},
+"15006": {
+"nome": "Bastão de Quitina",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 5
+},
+"15007": {
+"nome": "Bastão Quilópode Visionário",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 5
+},
+"15008": {
+"nome": "Bastão de Pedra Nublado",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 5
+},
+"15009": {
+"nome": "Bastão do Rato Sábio",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 5
+},
+"15010": {
+"nome": "Bastão Loong Ornado",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 5
+},
+"15011": {
+"nome": "Bastão do Carma Ardente",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 5
+},
+"15012": {
+"nome": "Bastão Espinhoso",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 5
+},
+"15013": {
+"nome": "Bastão Celestial Aracnídeo",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 5
+},
+"15014": {
+"nome": "Bastão de Kang-Jin",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 5
+},
+"15015": {
+"nome": "Bastão Loong Dourado",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 5
+},
+"15016": {
+"nome": "Bastão de Ferro Sombrio",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 5
+},
+"15017": {
+"nome": "Bastão Loong da Tempestade",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 5
+},
+"15018": {
+"nome": "Bastão Fuban Espinhadeiro do Adepto",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 5
+},
+"15019": {
+"nome": "Bastão da Fera Bishui",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 5
+},
+"15020": {
+"nome": "Marreta Qing",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 5
+},
+"15021": {
+"nome": "Bastão Quilópode Sanguessuga",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 5
+},
+"15022": {
+"nome": "Bastão Ciano de Presas",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 5
+},
+"15101": {
+"nome": "Lança da Lâmina Dupla de Três Pontas",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 5
+},
+"15102": {
+"nome": "Lança Chu-Bai",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 5
+},
+"15999": {
+"nome": "Bastão Ruyi de Argolas Douradas",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 5
+},
+"16001": {
+"nome": "Tigela de Porcelana Requintada",
+"tipo": 6,
+"qual": 3,
+"max": 3,
+"pos": 7
+},
+"16002": {
+"nome": "Contas Olho-de-Gato",
+"tipo": 6,
+"qual": 3,
+"max": 3,
+"pos": 7
+},
+"16003": {
+"nome": "Jarro de Ágata",
+"tipo": 6,
+"qual": 3,
+"max": 3,
+"pos": 7
+},
+"16004": {
+"nome": "Autorização em Forma de Tigre",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 7
+},
+"16005": {
+"nome": "Pingente Tridacna",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 7
+},
+"16006": {
+"nome": "Grampo de Cabelo Ouro Floral",
+"tipo": 6,
+"qual": 4,
+"max": 3,
+"pos": 7
+},
+"16007": {
+"nome": "Relicário Vítreo",
+"tipo": 6,
+"qual": 3,
+"max": 3,
+"pos": 7
+},
+"16008": {
+"nome": "Sino de Vento",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 7
+},
+"16009": {
+"nome": "Pedra-Trovão",
+"tipo": 6,
+"qual": 3,
+"max": 3,
+"pos": 7
+},
+"16010": {
+"nome": "Ramo das Neves",
+"tipo": 6,
+"qual": 3,
+"max": 3,
+"pos": 7
+},
+"16011": {
+"nome": "Pincel da Raposa das Neves",
+"tipo": 6,
+"qual": 3,
+"max": 3,
+"pos": 7
+},
+"16012": {
+"nome": "Orbe de Maitreya",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 7
+},
+"16013": {
+"nome": "Carpa Dourada",
+"tipo": 6,
+"qual": 4,
+"max": 3,
+"pos": 7
+},
+"16014": {
+"nome": "Coelho Lunar de Jade",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 7
+},
+"16015": {
+"nome": "Tabuleta das Três Divindades Supremas",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 7
+},
+"16016": {
+"nome": "Orbe da Preservação",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 7
+},
+"16017": {
+"nome": "Corvo Solar de Ouro",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 7
+},
+"16018": {
+"nome": "Fivela de Cinto de Cuo Jin-Yin",
+"tipo": 6,
+"qual": 3,
+"max": 3,
+"pos": 7
+},
+"16019": {
+"nome": "Botão Dourado",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 7
+},
+"16020": {
+"nome": "Orbe Flamejante",
+"tipo": 6,
+"qual": 3,
+"max": 3,
+"pos": 7
+},
+"16021": {
+"nome": "Cesta de Água e Fogo do Taoísta",
+"tipo": 6,
+"qual": 4,
+"max": 3,
+"pos": 7
+},
+"16022": {
+"nome": "Orbe Repelidor de Água",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 7
+},
+"16023": {
+"nome": "Contas de Oração de Âmbar",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 7
+},
+"16024": {
+"nome": "Tabuleta de Escrito Celestial",
+"tipo": 6,
+"qual": 4,
+"max": 3,
+"pos": 7
+},
+"16025": {
+"nome": "Cinto de Tendão de Tigre",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 7
+},
+"16026": {
+"nome": "Fragmento de Pedra Natal Celestial",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 7
+},
+"16027": {
+"nome": "Conta de Oração de Gema",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 7
+},
+"16028": {
+"nome": "Incensário Boshan",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 7
+},
+"16029": {
+"nome": "Coçador",
+"tipo": 6,
+"qual": 3,
+"max": 3,
+"pos": 7
+},
+"16030": {
+"nome": "Lanterna Auspiciosa",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 7
+},
+"16031": {
+"nome": "Peitoral Dourado Espinhoso",
+"tipo": 6,
+"qual": 4,
+"max": 3,
+"pos": 7
+},
+"16032": {
+"nome": "Buda Animal",
+"tipo": 6,
+"qual": 3,
+"max": 3,
+"pos": 7
+},
+"16033": {
+"nome": "Pingente de Buda de Bronze",
+"tipo": 6,
+"qual": 3,
+"max": 3,
+"pos": 7
+},
+"16034": {
+"nome": "Selo Chama do Trovão",
+"tipo": 6,
+"qual": 3,
+"max": 3,
+"pos": 7
+},
+"16035": {
+"nome": "Gravura de Bambu Virtuoso",
+"tipo": 6,
+"qual": 3,
+"max": 3,
+"pos": 7
+},
+"16036": {
+"nome": "Espinha no Casulo",
+"tipo": 6,
+"qual": 3,
+"max": 3,
+"pos": 7
+},
+"16037": {
+"nome": "Cinto de Conchas Brancas",
+"tipo": 6,
+"qual": 3,
+"max": 3,
+"pos": 7
+},
+"16038": {
+"nome": "Autorização em Forma de Tigre de Pedra",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 7
+},
+"16039": {
+"nome": "Lanterna da Chama Eterna do Palácio",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 7
+},
+"16040": {
+"nome": "Fragmento de Pilar Oceânico",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 7
+},
+"17001": {
+"nome": "Coroa do Espírito da Terra",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 0
+},
+"17002": {
+"nome": "Máscara de Javali",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 0
+},
+"17003": {
+"nome": "Crânio do Tesouro da Tartaruga",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 0
+},
+"17004": {
+"nome": "Capa de Ginseng",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 1
+},
+"17005": {
+"nome": "Máscara do Gafanhoto",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 0
+},
+"17006": {
+"nome": "Máscara do Lobo Cinzento",
+"tipo": 6,
+"qual": 2,
+"max": 1,
+"pos": 0
+},
+"17007": {
+"nome": "Mal Ofuscado",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 0
+},
+"17008": {
+"nome": "Robe Taoísta Ying Yang",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 1
+},
+"17009": {
+"nome": "Braçadeira Venenosa",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 2
+},
+"17010": {
+"nome": "Contas de Oração de Guanyin",
+"tipo": 6,
+"qual": 2,
+"max": 1,
+"pos": 2
+},
+"17011": {
+"nome": "Braçadeira Vajra",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 2
+},
+"18001": {
+"nome": "Porongo Velho",
+"tipo": 6,
+"qual": 1,
+"max": 1,
+"pos": 4
+},
+"18002": {
+"nome": "Porongo de Remédios",
+"tipo": 6,
+"qual": 2,
+"max": 1,
+"pos": 4
+},
+"18003": {
+"nome": "Porongo Curativo",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 4
+},
+"18004": {
+"nome": "Porongo do Sábio Medicinal",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 4
+},
+"18005": {
+"nome": "Porongo do Mestre Medicinal",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 4
+},
+"18006": {
+"nome": "Porongo do Buda Medicinal",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 4
+},
+"18007": {
+"nome": "Porongo da Deusa do Rio Xiang",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 4
+},
+"18008": {
+"nome": "Porongo de Guanyin de Jade",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 4
+},
+"18009": {
+"nome": "Porongo Escarlate do Pioneiro",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 4
+},
+"18010": {
+"nome": "Porongo Supremo",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 4
+},
+"18011": {
+"nome": "Porongo Qian-Tian",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 4
+},
+"18012": {
+"nome": "Porongo da Bênção Mortal",
+"tipo": 6,
+"qual": 3,
+"max": 1,
+"pos": 4
+},
+"18013": {
+"nome": "Porongo de Jade Multicor",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 4
+},
+"18014": {
+"nome": "Porongo da Bênção Imortal",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 4
+},
+"18015": {
+"nome": "Porongo de Múltiplas Coberturas",
+"tipo": 6,
+"qual": 6,
+"max": 1,
+"pos": 4
+},
+"18016": {
+"nome": "Porongo de Lótus de Jade",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 4
+},
+"18017": {
+"nome": "Porongo Ardente",
+"tipo": 6,
+"qual": 4,
+"max": 1,
+"pos": 4
+},
+"19001": {
+"nome": "Manto Antichamas",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 6
+},
+"19002": {
+"nome": "Domador do Vento",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 6
+},
+"19004": {
+"nome": "Agulha de Fiandeiro",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 6
+},
+"19005": {
+"nome": "Leque de Folha",
+"tipo": 6,
+"qual": 5,
+"max": 1,
+"pos": 6
+}
+}
