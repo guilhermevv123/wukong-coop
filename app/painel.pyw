@@ -23,7 +23,7 @@ PASTA_FOTOS = os.path.join(AQUI, "web", "fotos")
 FOTOS = {}
 for _arq in ("fotos_livres.json", "fotos.json"):   # a segunda ganha, se a foto existir neste PC
     FOTOS.update({int(k): v for k, v in json.load(open(os.path.join(AQUI, _arq))).items() if os.path.exists(os.path.join(PASTA_FOTOS, v))})
-VERSAO = 2
+VERSAO = 3
 REPO = "guilhermevv123/wukong-coop"
 URL_VERSAO = f"https://raw.githubusercontent.com/{REPO}/main/versao.json"
 URL_ARQUIVO = f"https://raw.githubusercontent.com/{REPO}/v{{versao}}/app/{{arq}}"
@@ -91,6 +91,7 @@ class Api:
         self._vals = {}
         self._bolsa = dict(equip=[], itens=[])
         self._pedido = None
+        self._prep = None      # item pedido enquanto a loja e preparada
         self._nova = None      # atualizacao disponivel
         self._baixando = False
         self._lote = None      # fila de desbloqueio: {itens, feitos, falhas, din, preco, isca, encher}
@@ -121,10 +122,10 @@ class Api:
 
     def estado(self, tem=-1):
         lt = self._lote
-        return dict(estado=self._estado, on=sorted(self._on), vals=self._vals, aviso=self._aviso, pedido=self._pedido, bolsa_n=self._bolsa_n,
+        return dict(estado=self._estado, on=sorted(self._on), vals=self._vals, aviso=self._aviso, pedido=self._pedido and dict(item=self._pedido["item"], preco=self._pedido["preco"]), bolsa_n=self._bolsa_n, prep=self._prep,
                     nova=self._nova and dict(versao=self._nova["versao"], notas=str(self._nova.get("notas", ""))),
                     bolsa=self._bolsa if tem != self._bolsa_n else None,
-                    lote=lt and dict(total=lt["total"], feitos=lt["feitos"], item=lt["itens"][0] if lt["itens"] else None, isca=lt["isca"], foto=lt["foto"], preco=lt["preco"]))
+                    lote=lt and dict(total=lt["total"], feitos=lt["feitos"], item=lt["itens"][0] if lt["itens"] else None, preco=lt["preco"]))
 
     def som(self, toca=True):
         winsound.PlaySound(os.path.join(AQUI, "abertura.wav") if toca else None, winsound.SND_FILENAME | winsound.SND_ASYNC if toca else 0)
@@ -161,17 +162,18 @@ class Api:
         self._mudar(lambda j: j.transformar(uid, de, para) or f"Virou {N.CATALOGO[para]['nome']}. Confira no menu do jogo.")
 
     def pegar(self, item):
+        self._prep = item
         def f(j):
+            self._lote = None
             if not getattr(j, "loja", None):
-                self._dizer("Procurando a loja...")
                 j.procurar_loja()
-            isca, preco = j.encomendar(item)
-            self._pedido = dict(item=item, isca=N.CATALOGO[isca]["nome"], foto=FOTOS.get(isca), preco=preco if preco < 10 ** 8 else None)
-            return "Loja pronta. Siga os passos na tela."
+            self._pedido = dict(item=item, preco=j.encomendar(item), din=j.exigir()["dinheiro"])
+            return "Loja pronta. Siga a barra de baixo."
         self._mudar(f)
 
     def massa(self, ids, encher=False):
         """Fila de desbloqueio: a cada compra na loja, o mesmo produto passa a entregar o proximo item."""
+        self._prep = next(iter(ids), None)
         def f(j):
             nomes = {N.CATALOGO[i]["nome"] for _, i, _ in j.equipamentos()}
             tem = {i for _, i, n in j.itens() if n > 0}
@@ -180,15 +182,14 @@ class Api:
             if not itens:
                 return "Você já tem tudo dessa lista."
             if not getattr(j, "loja", None):
-                self._dizer("Procurando a loja...")
                 j.procurar_loja()
-            isca, preco = j.encomendar(itens[0])
+            preco = j.encomendar(itens[0])
             din = j.exigir()["dinheiro"]
             if din < preco * len(itens):
                 j.devolver_loja()
-                raise N.Erro(f"Precisa de {preco * len(itens)} de dinheiro e você tem {din}. Aumente em Poderes e volte aqui.")
+                raise N.Erro(f"Precisa de pelo menos {preco * len(itens)} de dinheiro e você tem {din}. Aumente em Poderes e volte aqui.")
             self._pedido = None
-            self._lote = dict(itens=itens, total=len(itens), feitos=0, falhas=[], seguidas=0, din=din, preco=preco, isca=N.CATALOGO[isca]["nome"], foto=FOTOS.get(isca), encher=encher)
+            self._lote = dict(itens=itens, total=len(itens), feitos=0, falhas=[], seguidas=0, din=din, preco=preco, encher=encher)
             return "Fila pronta. Abra a loja do santuário e vá comprando."
         self._mudar(f)
 
@@ -229,6 +230,26 @@ class Api:
             j.encher_itens()
         return f"Pronto: {lt['feitos']} itens novos. A loja voltou ao normal."
 
+    def _passo_pedido(self, j):
+        """Um item so: comprou, a loja ja volta ao normal sozinha."""
+        p, d = self._pedido, j.conferir()
+        if not p or not d or d["dinheiro"] >= p["din"]:
+            if p and d:
+                p["din"] = d["dinheiro"]
+            return
+        item = p["item"]
+        if N.CATALOGO[item]["tipo"] == 6 and item not in [i for _, i, _ in j.equipamentos()]:
+            p["espera"] = p.get("espera", 0) + 1
+            if p["espera"] < 20:
+                return
+            fala = (f"Você comprou, mas {N.CATALOGO[item]['nome']} não chegou. A loja voltou ao normal.", "erro")
+        else:
+            fala = (f"Chegou: {N.CATALOGO[item]['nome']}. A loja voltou ao normal.", "ok")
+        j.devolver_loja()
+        self._pedido = self._ganho = None
+        self._fila.put(self._ler_bolsa)
+        self._dizer(*fala)
+
     def _passo_lote(self, j):
         """O dinheiro caiu = comprou. Confere se a peca chegou e troca pelo proximo."""
         lt, d = self._lote, j.conferir()
@@ -258,9 +279,13 @@ class Api:
     def _mudar(self, f):
         def faz():
             if not (self._jogo and self._dados):
+                self._prep = None
                 raise N.Erro("Entre na partida primeiro. Assim que eu achar seu personagem, aviso.")
             with self._trava:
-                t = f(self._jogo)
+                try:
+                    t = f(self._jogo)
+                finally:
+                    self._prep = None
                 self._ganho = None   # mudanca minha nao conta como ganho
                 self._ler_bolsa()
             self._dizer(t, "ok")
@@ -352,6 +377,8 @@ class Api:
                     t_loja = time.time()
                     if self._lote:
                         self._passo_lote(j)
+                    elif self._pedido:
+                        self._passo_pedido(j)
                     elif {"dinheiro_x", "xp_x"} & self._on:
                         self._ganho = j.ganhos(self._ganho, *(self._val[k] if k in self._on else 1 for k in ("dinheiro_x", "xp_x")))
                     else:

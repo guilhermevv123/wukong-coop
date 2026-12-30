@@ -100,6 +100,7 @@ nav{position:relative}.marca{position:absolute;left:12px;right:12px;top:0;height
 .massa h3{font-size:18px;font-weight:600;margin-right:auto}.massa .bt{background:#0006}.massa .bt:hover{background:#0009}.massa .bt.f{background:var(--ouro)}.massa .bt.f:hover{background:var(--ouro2)}.massa small{opacity:.7;margin-left:5px;font-size:13px;font-variant-numeric:tabular-nums}
 .fila{position:fixed;left:236px;right:24px;bottom:18px;background:#26201b;border-radius:12px;padding:12px 16px;display:none;gap:14px;align-items:center;box-shadow:0 12px 40px #000c;z-index:4;overflow:hidden}.fila.on{display:flex;animation:sobe .3s}
 .fila img{width:48px;height:48px;object-fit:contain}.fila div{flex:1;line-height:1.3}.fila.on~#aviso{bottom:104px}.fila b{color:var(--ouro2)}.fila small{color:var(--apaga);display:block;font-size:13.5px}
+main{scroll-padding-bottom:110px}.fila.prep i{animation:corre 1.4s ease-in-out infinite;transition:none}@keyframes corre{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 .fila i{position:absolute;left:0;bottom:0;height:4px;background:linear-gradient(90deg,#b4400f,var(--ouro),var(--ouro2));width:100%;transform-origin:left;transform:scaleX(0);transition:transform .4s}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -129,7 +130,7 @@ nav{position:relative}.marca{position:absolute;left:12px;right:12px;top:0;height
 const $=(s,p=document)=>p.querySelector(s), el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
 const simples=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
-let D,api,cat={},E={},bolsaN=-1,avisoN=0,pedidoTxt='null',filtro={cat:'p5',busca:'',melhor:true}
+let D,api,cat={},E={},bolsaN=-1,avisoN=0,filtro={cat:'p5',busca:'',melhor:true}
 const figura=c=>c.foto?`<img loading="lazy" ${c.foto.startsWith('gc_')?'class="cheia" ':''}src="fotos/${c.foto}" alt="" onerror="this.outerHTML=desenho(cat[${c.id}])">`:desenho(c)
 const cor=c=>`--q:var(--q${Math.min(6,Math.max(1,c.qual))})`
 const RAR=['','Comum','Incomum','Raro','Épico','Lendário','Mítico']
@@ -199,7 +200,7 @@ function abrirMassa(n,q,encher){
   const a=el('<div class="acoes"><button class="bt f">Começar</button><button class="bt">Agora não</button></div>'), g=el('<div class="grade nova"></div>')
   a.children[0].onclick=()=>{api.massa(q.map(c=>c.id),encher);fechar()}; a.children[1].onclick=fechar
   g.append(...q.slice(0,60).map((c,i)=>{const k=cartao(c);k.style.setProperty('--i',Math.min(i,20));k.disabled=true;return k}))
-  abrir(div(`<h3 style="font-size:23px;font-weight:600;margin-bottom:12px">${n}: ${q.length} itens</h3><ol class="passos"><li>Vá até um santuário e abra a loja.</li><li>Compre 1 do remédio indicado na barra de baixo. A cada compra chega um item novo.</li><li>Continue comprando até a barra encher. Pode parar quando quiser.</li></ol><p class="nota">O que chegar fica salvo no personagem. Faça uma cópia do seu progresso antes.</p>`),a,g)
+  abrir(div(`<h3 style="font-size:23px;font-weight:600;margin-bottom:12px">${n}: ${q.length} itens</h3><ol class="passos"><li>Clique em Começar, vá até um santuário e abra a loja.</li><li>Compre 1 de qualquer remédio ou material, um por vez. A cada compra chega um item novo.</li><li>Continue até a barra encher. Se a loja esvaziar, vá para outro santuário.</li></ol><p class="nota">O que chegar fica salvo no personagem. Faça uma cópia do seu progresso antes.</p>`),a,g)
 }
 function novidade(n){
   const b=$('#novidade'); if(b.classList.contains('on')==!!n)return; b.classList.toggle('on',!!n); if(!n)return
@@ -208,11 +209,15 @@ function novidade(n){
     abrir(div(`<h3 style="font-size:23px;font-weight:600;margin-bottom:12px">Versão ${esc(n.versao)}</h3><p class="nota">${esc(n.notas)}</p><p class="nota">O app baixa, fecha e abre de novo sozinho. Seus números e seu personagem continuam iguais.</p>`),a)}
 }
 let filaTxt=''
-function fila(p){
-  const x=JSON.stringify(p); if(x==filaTxt)return; filaTxt=x; const F=$('#fila'); F.classList.toggle('on',!!p); if(!p)return
-  const c=cat[p.item]; if(!c)return
-  if(!F.firstChild){F.innerHTML='<span class="fig"></span><div></div><button class="bt">Pular</button><button class="bt">Parar</button><i></i>';const b=F.querySelectorAll('button');b[0].onclick=()=>api.pular();b[1].onclick=()=>api.parar()}
-  $('.fig',F).innerHTML=figura(c); $('div',F).innerHTML=`Próximo: <b>${esc(c.nome)}</b><small>Compre 1 ${esc(p.isca)}${p.preco?` por ${p.preco}`:''}. ${p.feitos} de ${p.total} prontos.</small>`; $('i',F).style.transform=`scaleX(${p.feitos/p.total})`
+function fila(s){   // barra fixa: preparando a loja, um item so ou a fila inteira
+  const p=s.prep?{item:s.prep,prep:1}:s.lote||(s.pedido&&{...s.pedido,um:1}), x=JSON.stringify(p||null); if(x==filaTxt)return; filaTxt=x
+  const F=$('#fila'), c=p&&cat[p.item]; F.classList.toggle('on',!!c); if(!c)return
+  F.innerHTML=`<span class="fig">${figura(c)}</span><div></div><i></i>`
+  const bot=(n,f)=>{const b=el(`<button class="bt">${n}</button>`);b.onclick=f;F.insertBefore(b,$('i',F))}
+  if(p.prep)$('div',F).innerHTML=`Preparando a loja para <b>${esc(c.nome)}</b><small>Leva uns 20 segundos. Pode ir andando até um santuário.</small>`
+  else{$('div',F).innerHTML=p.um?`Agora compre 1 de qualquer remédio ou material<small>Você recebe <b>${esc(c.nome)}</b>. Se a loja estiver aberta, feche e abra de novo.</small>`:`Próximo: <b>${esc(c.nome)}</b><small>Compre 1 de qualquer remédio ou material, um por vez. ${p.feitos} de ${p.total} prontos.</small>`
+    if(p.um)bot('Cancelar',()=>api.terminar());else{bot('Pular',()=>api.pular());bot('Parar',()=>api.parar())}}
+  F.classList.toggle('prep',!!p.prep); $('i',F).style.transform=`scaleX(${p.prep?1:p.um?0:p.feitos/p.total})`
 }
 const topo=c=>`<div class="topo" style="${cor(c)}"><div class="img">${figura(c)}</div><div><h3>${esc(c.nome)}</h3><p>${tipoTxt(c)}, <b>${RAR[c.qual]||''}</b></p></div></div>`
 function abrir(...n){$('#gaveta').replaceChildren(...n);$('#gaveta').scrollTop=0;$('#capa').classList.add('on')}
@@ -239,21 +244,15 @@ function abrirPegar(c){
   a.children[0].onclick=()=>{api.pegar(c.id);fechar()}
   abrir(div(topo(c)+`<p class="nota">${ja?'Você já tem esta peça.':'A loja do santuário vai te entregar este item. Você não perde nenhuma peça.'}</p>`),a)
 }
-function abrirPedido(p){
-  const c=cat[p.item], a=el('<div class="acoes"><button class="bt f">Já comprei</button><button class="bt">Cancelar</button></div>')
-  a.children[0].onclick=a.children[1].onclick=()=>{api.terminar();fechar()}
-  abrir(div(topo(c)+`<ol class="passos"><li>Vá até um santuário e abra a loja.</li><li>${p.foto?`<img src="fotos/${p.foto}" alt="">`:''}<span>Compre 1 <b>${esc(p.isca)}</b>${p.preco?` por ${p.preco}`:''}.</span></li><li><span>Você recebe <b>${esc(c.nome)}</b> no lugar.</span></li></ol>`),a)
-}
 let some; function dizer(t,tipo){const a=$('#aviso');a.textContent=t;a.className='on '+tipo;clearTimeout(some);some=setTimeout(()=>a.className=tipo,5000)}
 const fala={sem_jogo:'Jogo fechado. Abra pelo atalho do co-op.',procurando:'Procurando seu personagem. Pode levar 1 minuto.',esperando:'Jogo aberto. Entre na partida e solte o personagem.',pronto:'Conectado ao seu personagem'}
 function mostrar(s){
-  if(!s.bolsa)s.bolsa=E.bolsa; E=s; fila(s.lote); novidade(s.nova); document.body.className=s.estado; $('#sinal').textContent=fala[s.estado]
+  if(!s.bolsa)s.bolsa=E.bolsa; E=s; fila(s); novidade(s.nova); document.body.className=s.estado; $('#sinal').textContent=fala[s.estado]
   document.querySelectorAll('.linha').forEach(r=>{if($('.chave',r))pinta(r,s.on.includes(r.dataset.id))})
   const v=s.vals; if(v.vida){for(const k of ['vida','mana','folego']){$('#b-'+k).style.width=100*v[k][0]/v[k][1]+'%';$('#t-'+k).textContent=v[k][0]+' / '+v[k][1]}
     for(const k of ['nivel','pontos','dinheiro','ataque','defesa'])$('#v-'+k).textContent=v[k]==null?'':v[k].toLocaleString('pt-BR')}
   if(s.aviso.n>avisoN){avisoN=s.aviso.n;dizer(s.aviso.texto,s.aviso.tipo)}
   if(s.bolsa_n!=bolsaN){bolsaN=s.bolsa_n;meus();grade()}
-  const p=JSON.stringify(s.pedido); if(p!=pedidoTxt){pedidoTxt=p;if(s.pedido)abrirPedido(s.pedido)}
 }
 document.querySelectorAll('nav button[data-aba]').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button[data-aba],section').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#'+b.dataset.aba).classList.add('on');$('main').scrollTop=0;marcar()})
 const marcar=()=>{const b=$('nav button[data-aba].on');$('#marca').style.transform=`translateY(${b.offsetTop}px)`;$('#marca').style.height=b.offsetHeight+'px'}

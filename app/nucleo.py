@@ -56,6 +56,13 @@ PAGOS = {"Bastão da Nuvem de Bronze", "Máscara de Ópera Nuo", "Armadura de Es
          "Botas de Ópera Nuo", "Sino de Vento", "Porongo Escarlate do Pioneiro"}
 
 
+# linha de evolucao de cada bastao e porongo: o jogo so deixa comprar um de cada linha (lido das tabelas do jogo)
+SERIE_BASTAO = {15005: 1, 15003: 1, 15004: 1, 15009: 1, 15010: 1, 15014: 1, 15015: 1, 15019: 1, 15022: 1, 15006: 2, 15007: 2, 15013: 2, 15018: 2,
+                15021: 2, 15008: 3, 15011: 3, 15016: 3, 15012: 4, 15020: 4, 15001: 0, 15002: 0, 15017: 0, 15101: 0, 15102: 0}
+SERIE_PORONGO = {18001: 1000, 18002: 1000, 18003: 1000, 18004: 1000, 18005: 1000, 18006: 1000, 18010: 1000, 18008: 2000, 18016: 2000,
+                 18007: 0, 18009: 0, 18011: 0, 18012: 0, 18013: 0, 18014: 0, 18015: 0, 18017: 0}
+
+
 class Erro(Exception):
     pass
 
@@ -437,13 +444,20 @@ class Jogo:
         if not par:
             raise Erro("Abra a loja de um santuário uma vez e tente de novo.")
         cods = np.array(sorted(par), dtype=np.int32)
-        achou = {}
+        achou, series = {}, ({}, {})
+        ids = [np.array(sorted(s), dtype=np.int32) for s in (SERIE_BASTAO, SERIE_PORONGO)]
         for a, d in self.blocos(128):
             u = d.view(np.uint64)
             i = d.view(np.int32)
             n = len(u) - 10
             if n <= 0:
                 continue
+            dono = np.flatnonzero((u[1:n + 1] == 0) & (u[2:n + 2] == 0) & (u[:n] > LO) & (u[:n] < HI) & (u[3:n + 3] > LO) & (u[3:n + 3] < HI))
+            for k, (tab, col) in enumerate(((SERIE_BASTAO, 14), (SERIE_PORONGO, 13))):
+                for y in dono[np.isin(i[2 * dono + 12], ids[k])].tolist():
+                    peca = int(i[2 * y + 12])
+                    if int(i[2 * y + col]) == tab[peca]:
+                        series[k].setdefault(int(u[y]), {})[peca] = a + 8 * y + 4 * col
             x = np.flatnonzero((u[1:n + 1] == 0) & (u[2:n + 2] == 0) & (u[:n] > LO) & (u[:n] < HI) & (u[3:n + 3] > LO) & (u[3:n + 3] < HI))
             x = x[np.isin(i[2 * x + 8], cods)]
             for y in x:
@@ -456,24 +470,38 @@ class Jogo:
         vt = max(achou, key=lambda k: len(achou[k]))
         self.loja = {c: e[0] for c, e in achou[vt].items() if len(e) == 1}
         self.vt_loja = vt
+        self.series = []   # [(endereco do objeto, da peca, da serie, tabela, peca, serie)] so se a tabela veio inteira
+        for k, (tab, col) in enumerate(((SERIE_BASTAO, 14), (SERIE_PORONGO, 13))):
+            for v, linhas in series[k].items():
+                if len(linhas) == len(tab):
+                    self.series += [(e - 4 * col, v, e, peca, tab[peca]) for peca, e in linhas.items() if tab[peca]]
+                    break
         return len(self.loja)
 
-    def isca(self):
-        """Produto mais barato, sem limite de compra e sem pedir material: (codigo, item, preco)."""
-        ops = []
-        for c, iid, est in self.produtos():
+    def trava_familia(self, liga):
+        """Desligada, o jogo aceita comprar varios da mesma linha. Sempre religa em devolver_loja."""
+        for obj, vt, e, peca, serie in getattr(self, "series", ()):
+            de, para = (0, serie) if liga else (serie, 0)
+            if self.q(obj)[0] == vt and self.i4(obj + 48)[0] == peca and self.i4(e)[0] == de:
+                self.escrever(e, C.c_int32(para))
+
+    def iscas(self):
+        """Tudo que e remedio ou material a venda por moeda comum: {codigo: (endereco, item original, preco)}."""
+        out = {}
+        for c, iid, _ in self.produtos():
             e = self.loja.get(c)
-            if not e or CATALOGO[iid]["tipo"] != 4 or est < 1:
+            if not e or c in out or CATALOGO[iid]["tipo"] not in (3, 4):
                 continue
             v = self.i4(e + 32, 7)
-            if self.q(e)[0] == self.vt_loja and v[:2] == [c, iid] and v[5] is not None and self.q(self.q(e, 4)[3], 4)[3] & 0xFFFFFFFF == 0:
-                ops.append((v[3], v[6] if v[5] <= 1 else 10 ** 9, c, iid))
-        if not ops:
-            raise Erro("Não achei um remédio à venda para usar na troca.")
-        _, preco, c, iid = min(ops)
-        return c, iid, preco
+            if self.q(e)[0] == self.vt_loja and v[:2] == [c, iid] and v[5] is not None and v[5] <= 1 and 0 < v[6] <= 1200 \
+                    and self.q(self.q(e, 4)[3], 4)[3] & 0xFFFFFFFF == 0:
+                out[c] = (e, iid, v[6])
+        if not out:
+            raise Erro("Não achei nada à venda para usar na troca.")
+        return out
 
     def encomendar(self, item):
+        """Qualquer remedio ou material da loja, em qualquer santuario, passa a entregar o item. Devolve o menor preco."""
         if item not in CATALOGO or CATALOGO[item]["tipo"] not in TIPOS_LOJA:
             raise Erro("Esse item não pode ser encomendado.")
         if CATALOGO[item]["nome"] in PAGOS:
@@ -481,23 +509,29 @@ class Jogo:
         if CATALOGO[item]["tipo"] == 6 and item in [i for _, i, _ in self.equipamentos()]:
             raise Erro("Você já tem essa peça.")
         self.devolver_loja()
-        c, iid, preco = self.isca()
-        e = self.loja[c]
-        self.escrever(e + 36, C.c_int32(item))
-        self.troca = (e, c, iid, item)
-        if self.i4(e + 32, 2) != [c, item]:
+        op = self.iscas()
+        self.troca = dict(item=item, linhas={c: (e, iid) for c, (e, iid, _) in op.items()})
+        self._por_item(item)
+        self.trava_familia(False)
+        return min(p for _, _, p in op.values())
+
+    def _por_item(self, item):
+        t = self.troca
+        for c, (e, iid) in t["linhas"].items():
+            if self.q(e)[0] != self.vt_loja or self.i4(e + 32, 2) not in ([c, t["item"]], [c, iid]):
+                self.devolver_loja()
+                raise Erro("A loja mudou de lugar. Comece de novo.")
+        for c, (e, _) in t["linhas"].items():
+            self.escrever(e + 36, C.c_int32(item))
+        t["item"] = item
+        if any(self.i4(e + 32, 2) != [c, item] for c, (e, _) in t["linhas"].items()):
             raise Erro("Não consegui confirmar a troca na loja.")
-        return iid, preco
 
     def proximo(self, item):
-        """Fila: o mesmo produto da loja passa a entregar o proximo item."""
-        t = getattr(self, "troca", None)
-        if not t or self.q(t[0])[0] != self.vt_loja or self.i4(t[0] + 32, 2) != [t[1], t[3]]:
+        """Fila: a loja passa a entregar o proximo item."""
+        if not getattr(self, "troca", None):
             raise Erro("A loja mudou de lugar. Comece de novo.")
-        self.escrever(t[0] + 36, C.c_int32(item))
-        self.troca = (*t[:3], item)
-        if self.i4(t[0] + 32, 2) != [t[1], item]:
-            raise Erro("Não consegui confirmar a troca na loja.")
+        self._por_item(item)
 
     def ganhos(self, antes, dinheiro_x=1, xp_x=1):
         """Multiplica o que entrou desde a ultima leitura. Devolve a leitura nova."""
@@ -518,13 +552,16 @@ class Jogo:
         return din, tot
 
     def devolver_loja(self):
-        """Volta o produto da loja ao item de verdade."""
+        """Volta todos os produtos da loja aos itens de verdade."""
         t = getattr(self, "troca", None)
         self.troca = None
-        if t and self.q(t[0])[0] == self.vt_loja and self.i4(t[0] + 32, 2) == [t[1], t[3]]:
-            self.escrever(t[0] + 36, C.c_int32(t[2]))
-            return True
-        return False
+        self.trava_familia(True)
+        n = 0
+        for c, (e, iid) in (t["linhas"].items() if t else ()):
+            if self.q(e)[0] == self.vt_loja and self.i4(e + 32, 2) == [c, t["item"]]:
+                self.escrever(e + 36, C.c_int32(iid))
+                n += 1
+        return n
 
     def itens(self):
         b = self.q(self.exigir()["bolsa"], 6)
