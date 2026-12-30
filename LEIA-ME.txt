@@ -21,7 +21,8 @@ Cada amigo abre o app no próprio PC. Não altera o jogo nem o mod.
 
 O QUE JÁ FOI TESTADO
 Com o jogo e o co-op abertos: vida, mana, defesa, força, dinheiro, pontos
-de habilidade, nível, troca de bastão e pegar 1 item pela loja.
+de habilidade, nível, troca de bastão e pegar 1 item ou transformação pela
+loja.
 Só em simulação: desbloquear vários de uma vez, experiência, ganhos
 e o resto. Teste um por um.
 Ainda não sabemos se o dano maior vale em todo inimigo no co-op: cada
@@ -73,7 +74,9 @@ a categoria aberta. Funciona assim:
 - A loja volta ao normal sozinha no fim, ou em "Cancelar" e "Parar".
 Se uma peça não chegar, a fila para sozinha.
 Se já tem uma versão mais fraca da mesma peça, use "Meus itens" para trocar.
-"Desbloquear tudo" deixa de fora: relíquias da história, itens de missão,
+Transformações e feitiços: depois de pegar, equipe num santuário, em
+"Definir Magias".
+"Desbloquear tudo" deixa de fora: transformações, feitiços, relíquias da história, itens de missão,
 pílulas de aumento permanente e itens vendidos à parte (Deluxe e pré-venda).
 
 O QUE NÃO TEM

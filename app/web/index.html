@@ -75,7 +75,7 @@ kbd{font:12.5px Bahnschrift,sans-serif;color:var(--apaga);width:78px;flex:none}.
 #aviso{position:fixed;left:236px;bottom:20px;max-width:640px;background:var(--placa2);border-left:4px solid var(--ouro);padding:13px 18px;border-radius:7px;box-shadow:0 8px 30px #000a;transform:translateY(90px);opacity:0;transition:.2s;z-index:9}
 #aviso.on{transform:none;opacity:1}#aviso.ok{border-color:var(--ok)}#aviso.erro{border-color:var(--erro)}
 svg.des{width:92px;height:92px;overflow:visible;transition:transform .15s}.item:hover svg.des{transform:scale(1.08)}.topo svg.des{width:104px;height:104px}.passos svg.des,.fila svg.des{width:48px;height:48px;flex:none}
-.item img.cheia{width:100%;height:112px;object-fit:cover}.topo img.cheia{width:100%;height:100%;border-radius:10px;object-fit:cover}
+.item img.cheia{width:100%;height:112px;object-fit:cover;object-position:50% 30%}.topo img.cheia{width:100%;height:100%;border-radius:10px;object-fit:cover}
 .novidade{display:none!important;margin-top:auto;background:var(--ouro)!important;color:#1a1206!important;font-weight:600;font-size:15px!important}.novidade.on{display:flex!important;animation:sobe .4s}.novidade.on+.sinal{margin-top:0}
 /* abertura */
 #abre{position:fixed;inset:0;background:#0c0b0b;z-index:50;cursor:pointer;transition:opacity .6s,transform .7s cubic-bezier(.5,0,.2,1)}
@@ -134,7 +134,7 @@ let D,api,cat={},E={},bolsaN=-1,avisoN=0,filtro={cat:'p5',busca:'',melhor:true}
 const figura=c=>c.foto?`<img loading="lazy" ${c.foto.startsWith('gc_')?'class="cheia" ':''}src="fotos/${c.foto}" alt="" onerror="this.outerHTML=desenho(cat[${c.id}])">`:desenho(c)
 const cor=c=>`--q:var(--q${Math.min(6,Math.max(1,c.qual))})`
 const RAR=['','Comum','Incomum','Raro','Épico','Lendário','Mítico']
-const tipoTxt=c=>c.tipo==6?D.posicoes[c.pos]:D.tipos[c.tipo]
+const tipoTxt=c=>c.tipo==8?(c.id<5100?'Transformação':'Feitiço'):c.tipo==6?D.posicoes[c.pos]:D.tipos[c.tipo]
 const cartao=(c,x='')=>el(`<button class="item" style="${cor(c)}" title="${esc(c.nome)}">${x}<span class="img">${figura(c)}</span><p>${esc(c.nome)}${c.tipo==18&&c.versoes>1?` <span style="color:var(--apaga)">versão ${c.ver}</span>`:''}</p></button>`)
 
 function montar(){
@@ -142,7 +142,7 @@ function montar(){
   let ordem=1;for(const g of D.grupos){const G=el(`<div class="grupo" style="--i:${ordem++}"><h2>${g.titulo}</h2></div>`); for(const i of g.itens)G.append(linha(i,false)); L.append(G)}
   const S=el('<div class="grupo" style="--i:0"><h2>Fica salvo no personagem</h2></div>'); for(const i of D.salvar)S.append(linha(i,true)); L.prepend(S)
   const F=$('#filtros'); F.innerHTML='<input type="search" placeholder="Buscar item" aria-label="Buscar item">'
-  const cats=[['p5','Bastões'],['p0','Cabeça'],['p1','Corpo'],['p2','Braços'],['p3','Pernas'],['p7','Amuletos'],['p6','Relíquias'],['p4','Porongos'],['t18','Espíritos'],['t7','Pílulas'],['t3','Materiais'],['t4','Remédios'],['t19','Sementes'],['t11','Receitas'],['tudo','Tudo']]
+  const cats=[['p5','Bastões'],['p0','Cabeça'],['p1','Corpo'],['p2','Braços'],['p3','Pernas'],['p7','Amuletos'],['p6','Relíquias'],['p4','Porongos'],['m1','Transformações'],['m0','Feitiços'],['t18','Espíritos'],['t7','Pílulas'],['t3','Materiais'],['t4','Remédios'],['t19','Sementes'],['t11','Receitas'],['tudo','Tudo']]
   for(const [k,n] of cats){const b=el(`<button class="chip" data-k="${k}">${n}</button>`); b.onclick=()=>{filtro.cat=k;grade()}; F.append(b)}
   F.append(el('<label><input type="checkbox" checked>Só a melhor versão</label>'))
   $('input[type=search]',F).oninput=e=>{filtro.busca=simples(e.target.value);grade()}
@@ -164,9 +164,10 @@ function linha(i,salvar){
   return r
 }
 const pinta=(r,v)=>{r.classList.toggle('on',v);$('.chave',r)?.setAttribute('aria-checked',v)}
-const tem=id=>E.bolsa?.equip.some(e=>e.id==id)
+const tem=id=>E.bolsa?.equip.some(e=>e.id==id)||E.bolsa?.magias?.includes(id)
+const ehMagia=(c,k)=>c.tipo==8&&(c.id<5100)==(k=='m1')
 function serve(c){
-  const k=filtro.cat, ok=k=='tudo'||(k[0]=='p'?c.tipo==6&&c.pos==k.slice(1):c.tipo==k.slice(1))
+  const k=filtro.cat, ok=k=='tudo'||(k[0]=='m'?ehMagia(c,k):k[0]=='p'?c.tipo==6&&c.pos==k.slice(1):c.tipo==k.slice(1))
   return ok&&!c.pago&&(!filtro.busca||simples(c.nome).includes(filtro.busca))&&(!filtro.melhor||c.ver==c.versoes)
 }
 function grade(){
@@ -186,14 +187,14 @@ function meus(){
   const enc=el('<button class="bt f" style="margin-bottom:22px">Encher todos os materiais e remédios</button>');enc.onclick=()=>api.encher();T.prepend(enc)
 }
 // desbloquear em massa: so a melhor versao, sem o que voce ja tem, sem reliquia de historia e sem pilula
-const temNome=c=>c.tipo==6?E.bolsa?.equip.some(e=>cat[e.id]?.nome==c.nome):E.bolsa?.itens.some(e=>e.id==c.id&&e.num>0)
+const temNome=c=>c.tipo==6?E.bolsa?.equip.some(e=>cat[e.id]?.nome==c.nome):c.tipo==8?tem(c.id):E.bolsa?.itens.some(e=>e.id==c.id&&e.num>0)
 const LOTES={armas:['Só armas',c=>c.tipo==6&&c.pos==5],armaduras:['Só armaduras',c=>c.tipo==6&&c.pos!==null&&c.pos<=3],amuletos:['Só amuletos',c=>c.tipo==6&&c.pos==7],
  tudo:['Desbloquear tudo',c=>(c.tipo==6&&c.pos!==null&&c.pos!=6)||[3,4,11,18,19].includes(c.tipo)]}
 const lote=f=>D.catalogo.filter(c=>f(c)&&c.ver==c.versoes&&!c.pago&&!/^sapo de|^baw-baw/i.test(c.nome)&&!temNome(c)).sort((a,b)=>b.qual-a.qual)
 function massa(){
   const M=$('#massa'); M.innerHTML='<h3>Desbloquear de uma vez</h3>'
   const cat1=filtro.cat, atual=$(`.chip[data-k="${cat1}"]`)?.textContent, extra=!['tudo','p5','p6','t7','t9','t10'].includes(cat1)
-  const l=['tudo','armas','armaduras','amuletos'].map(k=>[k,LOTES[k]]); if(extra)l.push(['cat',['Só '+atual.toLowerCase(),c=>cat1[0]=='p'?c.tipo==6&&c.pos==cat1.slice(1):c.tipo==cat1.slice(1)]])
+  const l=['tudo','armas','armaduras','amuletos'].map(k=>[k,LOTES[k]]); if(extra)l.push(['cat',['Só '+atual.toLowerCase(),c=>cat1[0]=='m'?ehMagia(c,cat1):cat1[0]=='p'?c.tipo==6&&c.pos==cat1.slice(1):c.tipo==cat1.slice(1)]])
   for(const [k,[n,f]] of l){const q=lote(f),b=el(`<button class="bt ${k=='tudo'?'f':''}" ${q.length?'':'disabled'}>${n}<small>${q.length}</small></button>`);b.onclick=()=>abrirMassa(n,q,k=='tudo'||cat1=='t3'||cat1=='t4');M.append(b)}
 }
 function abrirMassa(n,q,encher){
@@ -240,9 +241,9 @@ function abrirQtd(e){
   abrir(div(topo(c)+'<p class="nota">Quantos você quer ter?</p>'),a)
 }
 function abrirPegar(c){
-  const ja=c.tipo==6&&tem(c.id), a=el(`<div class="acoes"><button class="bt f" ${ja?'disabled':''}>Pegar este item</button></div>`)
+  const ja=tem(c.id), a=el(`<div class="acoes"><button class="bt f" ${ja?'disabled':''}>Pegar este item</button></div>`)
   a.children[0].onclick=()=>{api.pegar(c.id);fechar()}
-  abrir(div(topo(c)+`<p class="nota">${ja?'Você já tem esta peça.':'A loja do santuário vai te entregar este item. Você não perde nenhuma peça.'}</p>`),a)
+  abrir(div(topo(c)+`<p class="nota">${ja?(c.tipo==8?'Você já aprendeu esta. Para usar, equipe num santuário.':'Você já tem esta peça.'):c.tipo==8?'A loja do santuário vai te ensinar esta magia. Depois, equipe num santuário.':'A loja do santuário vai te entregar este item. Você não perde nenhuma peça.'}</p>`),a)
 }
 let some; function dizer(t,tipo){const a=$('#aviso');a.textContent=t;a.className='on '+tipo;clearTimeout(some);some=setTimeout(()=>a.className=tipo,5000)}
 const fala={sem_jogo:'Jogo fechado. Abra pelo atalho do co-op.',procurando:'Procurando seu personagem. Pode levar 1 minuto.',esperando:'Jogo aberto. Entre na partida e solte o personagem.',pronto:'Conectado ao seu personagem'}

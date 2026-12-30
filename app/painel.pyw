@@ -23,7 +23,7 @@ PASTA_FOTOS = os.path.join(AQUI, "web", "fotos")
 FOTOS = {}
 for _arq in ("fotos_livres.json", "fotos.json"):   # a segunda ganha, se a foto existir neste PC
     FOTOS.update({int(k): v for k, v in json.load(open(os.path.join(AQUI, _arq))).items() if os.path.exists(os.path.join(PASTA_FOTOS, v))})
-VERSAO = 3
+VERSAO = 4
 REPO = "guilhermevv123/wukong-coop"
 URL_VERSAO = f"https://raw.githubusercontent.com/{REPO}/main/versao.json"
 URL_ARQUIVO = f"https://raw.githubusercontent.com/{REPO}/v{{versao}}/app/{{arq}}"
@@ -89,7 +89,7 @@ class Api:
         self._aviso = dict(n=0, texto="", tipo="info")
         self._estado = "procurando"   # sem_jogo, procurando, esperando, pronto
         self._vals = {}
-        self._bolsa = dict(equip=[], itens=[])
+        self._bolsa = dict(equip=[], itens=[], magias=[])
         self._pedido = None
         self._prep = None      # item pedido enquanto a loja e preparada
         self._nova = None      # atualizacao disponivel
@@ -111,7 +111,7 @@ class Api:
         cat = []
         vistos = {}
         for i, c in sorted(N.CATALOGO.items()):
-            if c["tipo"] not in N.TIPOS_LOJA or 19900 <= i < 20000:
+            if c["tipo"] not in N.TIPOS_LOJA or (c["tipo"] == 8 and i not in N.MAGIAS) or 19900 <= i < 20000:
                 continue
             chave = (c["nome"], c["tipo"])
             vistos[chave] = vistos.get(chave, 0) + 1
@@ -176,7 +176,7 @@ class Api:
         self._prep = next(iter(ids), None)
         def f(j):
             nomes = {N.CATALOGO[i]["nome"] for _, i, _ in j.equipamentos()}
-            tem = {i for _, i, n in j.itens() if n > 0}
+            tem = {i for _, i, n in j.itens() if n > 0} | j.magias()
             itens = [i for i in dict.fromkeys(ids) if i in N.CATALOGO and N.CATALOGO[i]["nome"] not in N.PAGOS and i not in tem
                      and not (N.CATALOGO[i]["tipo"] == 6 and N.CATALOGO[i]["nome"] in nomes)]
             if not itens:
@@ -238,7 +238,7 @@ class Api:
                 p["din"] = d["dinheiro"]
             return
         item = p["item"]
-        if N.CATALOGO[item]["tipo"] == 6 and item not in [i for _, i, _ in j.equipamentos()]:
+        if N.CATALOGO[item]["tipo"] in (6, 8) and not j.tem(item):
             p["espera"] = p.get("espera", 0) + 1
             if p["espera"] < 20:
                 return
@@ -259,7 +259,7 @@ class Api:
             lt["din"] = d["dinheiro"]
             return
         item = lt["itens"][0]
-        if N.CATALOGO[item]["tipo"] == 6 and item not in [i for _, i, _ in j.equipamentos()]:
+        if N.CATALOGO[item]["tipo"] in (6, 8) and not j.tem(item):
             lt["espera"] = lt.get("espera", 0) + 1
             if lt["espera"] < 20:   # ate 2 s para a peca aparecer
                 return
@@ -295,7 +295,7 @@ class Api:
         j = self._jogo
         em_uso = j.vestidos()
         nova = dict(equip=[dict(uid=u, id=i, uso=u in em_uso) for _, i, u in j.equipamentos()],
-                           itens=[dict(id=i, num=n) for _, i, n in j.itens() if i in N.CATALOGO and N.CATALOGO[i]["tipo"] in (3, 4, 19)])
+                           itens=[dict(id=i, num=n) for _, i, n in j.itens() if i in N.CATALOGO and N.CATALOGO[i]["tipo"] in (3, 4, 19)], magias=sorted(j.magias() & N.MAGIAS))
         if nova != self._bolsa:
             self._bolsa = nova
             self._bolsa_n += 1

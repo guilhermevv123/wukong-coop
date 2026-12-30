@@ -50,12 +50,14 @@ FIXAR = {"vida": (HPMAX, 51, 101, HP, 50, 500_000), "mana": (MPMAX, 52, 102, MP,
          "defesa": (DEF, 54, 104, None, 0, 1_000_000)}
 # tipos de item que a loja pode entregar sem mexer em missao, mapa ou historia
 TIPOS_LOJA = {6: "Equipamento", 3: "Material", 4: "Remédio e consumível", 7: "Pílula (aumento permanente)",
-              9: "Melhoria de bebida", 10: "Melhoria de porongo", 11: "Receita", 18: "Espírito", 19: "Semente"}
+              8: "Magia", 9: "Melhoria de bebida", 10: "Melhoria de porongo", 11: "Receita", 18: "Espírito", 19: "Semente"}
 # itens vendidos a parte (edicao Deluxe e pre-venda): o painel nao entrega
 PAGOS = {"Bastão da Nuvem de Bronze", "Máscara de Ópera Nuo", "Armadura de Esmolas de Ópera Nuo", "Braçadeiras de Couro de Ópera Nuo",
          "Botas de Ópera Nuo", "Sino de Vento", "Porongo Escarlate do Pioneiro"}
 
 
+# magias que podem ser aprendidas pela loja: transformacoes e feiticos (as outras do tipo 8 sao internas do jogo)
+MAGIAS = {5001, 5004, 5006, 5008, 5014, 5016, 5017, 5018, 5019, 5024, 5101, 5102, 5103, 5201, 5202, 5301, 5302}
 # linha de evolucao de cada bastao e porongo: o jogo so deixa comprar um de cada linha (lido das tabelas do jogo)
 SERIE_BASTAO = {15005: 1, 15003: 1, 15004: 1, 15009: 1, 15010: 1, 15014: 1, 15015: 1, 15019: 1, 15022: 1, 15006: 2, 15007: 2, 15013: 2, 15018: 2,
                 15021: 2, 15008: 3, 15011: 3, 15016: 3, 15012: 4, 15020: 4, 15001: 0, 15002: 0, 15017: 0, 15101: 0, 15102: 0}
@@ -506,8 +508,10 @@ class Jogo:
             raise Erro("Esse item não pode ser encomendado.")
         if CATALOGO[item]["nome"] in PAGOS:
             raise Erro("Esse item vem com a edição Deluxe ou a pré-venda do jogo.")
-        if CATALOGO[item]["tipo"] == 6 and item in [i for _, i, _ in self.equipamentos()]:
-            raise Erro("Você já tem essa peça.")
+        if CATALOGO[item]["tipo"] == 8 and item not in MAGIAS:
+            raise Erro("Essa magia não pode ser encomendada.")
+        if self.tem(item):
+            raise Erro("Você já tem esse item.")
         self.devolver_loja()
         op = self.iscas()
         self.troca = dict(item=item, linhas={c: (e, iid) for c, (e, iid, _) in op.items()})
@@ -562,6 +566,17 @@ class Jogo:
                 self.escrever(e + 36, C.c_int32(iid))
                 n += 1
         return n
+
+    def magias(self):
+        """Magias e transformacoes ja aprendidas (ActorProgress -> lista de codigos)."""
+        w = self.q(self.q(self.exigir()["prog"] + 24)[0], 4)
+        n = w[3] & 0xFFFFFFFF
+        return set(self.i4(w[2] + 32, n)) if 0 < n <= self.q(w[2], 4)[3] <= 4096 else set()
+
+    def tem(self, item):
+        """So para o que e unico: peca e magia."""
+        tp = CATALOGO[item]["tipo"]
+        return item in ([i for _, i, _ in self.equipamentos()] if tp == 6 else self.magias() if tp == 8 else ())
 
     def itens(self):
         b = self.q(self.exigir()["bolsa"], 6)
