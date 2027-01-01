@@ -47,6 +47,9 @@ Multiplicar defesa (x) .......... de 0 a 100 (Ctrl+Num 3)
 Gasto de fôlego (x) ............. 0 não gasta, 1 é o normal (Ctrl+Num 4)
 
 3. GANHOS
+Aba Amigos ...................... ir até um amigo, trazer um amigo ou todos, reviver.
+  Para ser chamado ou revivido, ligue "Deixar os amigos me chamarem" no SEU painel.
+  Quem chama precisa estar parado no chão. Todos precisam da versão 6.
 Velocidade (x) .................. andar, correr e pular, de 0,5 a 5 (Ctrl+Num 7)
 Dinheiro ganho (x) e experiência ganha (x), de 1 a 100.
 O que você ganhar com eles ligados [FICA SALVO].

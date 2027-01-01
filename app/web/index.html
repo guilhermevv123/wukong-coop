@@ -103,6 +103,8 @@ nav{position:relative}.marca{position:absolute;left:12px;right:12px;top:0;height
 main{scroll-padding-bottom:110px}.fila.prep i{animation:corre 1.4s ease-in-out infinite;transition:none}@keyframes corre{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 .fila i{position:absolute;left:0;bottom:0;height:4px;background:linear-gradient(90deg,#b4400f,var(--ouro),var(--ouro2));width:100%;transform-origin:left;transform:scaleX(0);transition:transform .4s}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.eu-nao{display:grid;gap:10px;max-width:820px;margin:0 0 22px}.amigo{display:flex;align-items:center;gap:14px;background:var(--faixa);border-radius:10px;padding:12px 16px}.amigo .quem{flex:1;min-width:0}.amigo b{font-size:17px;font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis}.amigo small{color:var(--apaga);font-size:13.5px}.amigo i{display:block;height:6px;border-radius:3px;background:#0008;overflow:hidden;margin-top:7px;max-width:260px}.amigo i u{display:block;height:100%;background:#d8493b}.amigo.morto small{color:var(--erro)}
+.acoes2{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}#amigos .linha{max-width:820px;margin-bottom:18px;background:var(--faixa);padding:10px 14px}
 </style>
 </head>
 <body class="procurando">
@@ -116,11 +118,13 @@ main{scroll-padding-bottom:110px}.fila.prep i{animation:corre 1.4s ease-in-out i
 <button data-aba="poderes" class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>Poderes</button>
 <button data-aba="meus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l1 12H4zM8.500 8a3.500 3.500 0 0 1 7 0"/></svg>Meus itens</button>
 <button data-aba="pegar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Pegar itens</button>
+<button data-aba="amigos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.500 20c0-4 3-6.500 6.500-6.500s6.500 2.500 6.500 6.500M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14c2.200.8 3.500 2.900 3.500 6"/></svg>Amigos</button>
 <button class="novidade" id="novidade"></button><div class="sinal" id="sinal">Procurando o jogo...</div></nav>
 <main>
 <section id="poderes" class="on"><div class="colunas" id="lista"></div></section>
 <section id="meus"><p class="nota">Clique numa peça para trocar por outra do mesmo tipo, ou num material para mudar a quantidade. As trocas ficam salvas no personagem.</p><div id="tenho"></div></section>
 <section id="pegar"><div class="massa" id="massa"></div><div class="filtros" id="filtros"></div><div class="grade" id="grade"></div></section>
+<section id="amigos"><h2>Quem está com você</h2><div class="eu-nao" id="gente"></div><div class="acoes2" id="geral"></div><div class="linha" id="aceita"><button class="chave" role="switch" aria-checked="false" aria-label="Deixar os amigos me chamarem"></button><span class="nome">Deixar os amigos me chamarem e me reviverem<small>Para você chamar alguém, essa opção precisa estar ligada no painel dele</small></span></div><p class="nota">Para chamar, fique parado no chão: seu personagem treme por uns 2 segundos, é assim que um painel avisa o outro. Sem painel também dá para reviver todos: quem estiver vivo descansa num santuário.</p></section>
 </main>
 <div class="capa" id="capa"><div class="gaveta" id="gaveta"></div></div>
 <div class="fila" id="fila"></div>
@@ -209,6 +213,16 @@ function novidade(n){
   b.onclick=()=>{const a=el('<div class="acoes"><button class="bt f">Atualizar agora</button><button class="bt">Depois</button></div>');a.children[0].onclick=()=>{api.atualizar();fechar()};a.children[1].onclick=fechar
     abrir(div(`<h3 style="font-size:23px;font-weight:600;margin-bottom:12px">Versão ${esc(n.versao)}</h3><p class="nota">${esc(n.notas)}</p><p class="nota">O app baixa, fecha e abre de novo sozinho. Seus números e seu personagem continuam iguais.</p>`),a)}
 }
+let genteTxt=''
+function amigos(s){
+  $('#aceita .chave').setAttribute('aria-checked',s.aceitar); $('#aceita').classList.toggle('on',s.aceitar)
+  const x=JSON.stringify([s.gente.map(p=>[p.nome,Math.round(p.vida),p.morto,p.dist]),s.agindo,s.volta]); if(x==genteTxt)return; genteTxt=x
+  const G=$('#gente'), o=s.gente.filter(p=>!p.eu), eu=s.gente.find(p=>p.eu), bt=(t,f,c='',q=false)=>{const b=el(`<button class="bt ${c}">${t}</button>`);b.disabled=s.agindo||q;b.onclick=f;return b}
+  G.replaceChildren(...(o.length?o.map(p=>{const r=el(`<div class="amigo ${p.morto?'morto':''}"><span class="quem"><b>${esc(p.nome)}</b><small>${p.morto?'Morto':'Vida '+Math.round(p.vida)}${p.dist==null?'':', a '+p.dist.toLocaleString('pt-BR')+' m'}</small><i><u style="width:${Math.min(100,100*p.vida/Math.max(p.vida_max,p.vida,1))}%"></u></i></span></div>`)
+    r.append(bt('Trazer até mim',()=>api.chamar(p.nome),'f',p.morto),bt('Ir até ele',()=>api.ir_ate(p.nome)));return r}):[el('<p class="vazio">Nenhum amigo na mesma área. Quando alguém entrar, aparece aqui.</p>')]))
+  $('#geral').replaceChildren(bt('Trazer todos',()=>api.chamar_todos(),'f',!o.length),bt('Reviver todos',()=>api.reviver_todos(),'f',!o.some(p=>p.morto)),bt('Me reviver',()=>api.reviver(),'',!eu?.morto),bt('Voltar onde eu estava',()=>api.voltar(),'',!s.volta))
+}
+$('#aceita .chave').onclick=e=>{const v=e.currentTarget.getAttribute('aria-checked')!='true';e.currentTarget.setAttribute('aria-checked',v);api.aceitar(v)}
 let filaTxt=''
 function fila(s){   // barra fixa: preparando a loja, um item so ou a fila inteira
   const p=s.prep?{item:s.prep,prep:1}:s.lote||(s.pedido&&{...s.pedido,um:1}), x=JSON.stringify(p||null); if(x==filaTxt)return; filaTxt=x
@@ -248,7 +262,7 @@ function abrirPegar(c){
 let some; function dizer(t,tipo){const a=$('#aviso');a.textContent=t;a.className='on '+tipo;clearTimeout(some);some=setTimeout(()=>a.className=tipo,5000)}
 const fala={sem_jogo:'Jogo fechado. Abra pelo atalho do co-op.',procurando:'Procurando seu personagem. Pode levar 1 minuto.',esperando:'Jogo aberto. Entre na partida e solte o personagem.',pronto:'Conectado ao seu personagem'}
 function mostrar(s){
-  if(!s.bolsa)s.bolsa=E.bolsa; E=s; fila(s); novidade(s.nova); document.body.className=s.estado; $('#sinal').textContent=fala[s.estado]
+  if(!s.bolsa)s.bolsa=E.bolsa; E=s; fila(s); amigos(s); novidade(s.nova); document.body.className=s.estado; $('#sinal').textContent=fala[s.estado]
   document.querySelectorAll('.linha').forEach(r=>{if($('.chave',r))pinta(r,s.on.includes(r.dataset.id))})
   const v=s.vals; if(v.vida){for(const k of ['vida','mana','folego']){$('#b-'+k).style.width=100*v[k][0]/v[k][1]+'%';$('#t-'+k).textContent=v[k][0]+' / '+v[k][1]}
     for(const k of ['nivel','pontos','dinheiro','ataque','defesa'])$('#v-'+k).textContent=v[k]==null?'':v[k].toLocaleString('pt-BR')}

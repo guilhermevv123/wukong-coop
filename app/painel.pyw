@@ -17,13 +17,14 @@ import winsound
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 import nucleo as N
+import sala as S
 
 u32 = C.windll.user32
 PASTA_FOTOS = os.path.join(AQUI, "web", "fotos")
 FOTOS = {}
 for _arq in ("fotos_livres.json", "fotos.json"):   # a segunda ganha, se a foto existir neste PC
     FOTOS.update({int(k): v for k, v in json.load(open(os.path.join(AQUI, _arq))).items() if os.path.exists(os.path.join(PASTA_FOTOS, v))})
-VERSAO = 5
+VERSAO = 6
 REPO = "guilhermevv123/wukong-coop"
 URL_VERSAO = f"https://raw.githubusercontent.com/{REPO}/main/versao.json"
 URL_ARQUIVO = f"https://raw.githubusercontent.com/{REPO}/v{{versao}}/app/{{arq}}"
@@ -85,6 +86,10 @@ class Api:
         self._dados = False
         self._on = set()
         self._val = {i["id"]: i["val"] for i in list(LIGA.values()) + SALVAR if i["val"] is not None}
+        self._val["aceitar"] = 0   # os amigos podem me chamar e me reviver?
+        self._sala = None
+        self._gente = []
+        self._agindo = False
         self._fila = queue.Queue()
         self._trava = threading.RLock()
         self._sair = False
@@ -126,7 +131,7 @@ class Api:
 
     def estado(self, tem=-1):
         lt = self._lote
-        return dict(estado=self._estado, on=sorted(self._on), vals=self._vals, aviso=self._aviso, pedido=self._pedido and dict(item=self._pedido["item"], preco=self._pedido["preco"]), bolsa_n=self._bolsa_n, prep=self._prep,
+        return dict(estado=self._estado, on=sorted(self._on), vals=self._vals, aviso=self._aviso, gente=self._gente, aceitar=bool(self._val["aceitar"]), agindo=self._agindo, volta=bool(self._sala and self._sala.volta), pedido=self._pedido and dict(item=self._pedido["item"], preco=self._pedido["preco"]), bolsa_n=self._bolsa_n, prep=self._prep,
                     nova=self._nova and dict(versao=self._nova["versao"], notas=str(self._nova.get("notas", ""))),
                     bolsa=self._bolsa if tem != self._bolsa_n else None,
                     lote=lt and dict(total=lt["total"], feitos=lt["feitos"], item=lt["itens"][0] if lt["itens"] else None, preco=lt["preco"]))
@@ -155,6 +160,74 @@ class Api:
         f = dict(dinheiro=lambda j: j.por_dinheiro(v) and f"Dinheiro: {v:,}".replace(",", "."), pontos=lambda j: f"Pontos de habilidade: {j.por_pontos(v)}",
                  exp=lambda j: j.somar_exp(v) and "Experiência somada. Mate um inimigo para subir.", nivel=lambda j: j.ir_para_nivel(v).capitalize())[nome]
         self._mudar(f)
+
+    # ---- amigos da sala ----
+    def _agir(self, f):
+        """Uma acao por vez, fora das outras filas: algumas levam uns segundos."""
+        def faz():
+            try:
+                if not (self._sala and self._sala.listas):
+                    raise N.Erro("Ainda não achei os jogadores da sala. Espere uns segundos dentro da partida.")
+                t = f(self._sala)
+                if t:
+                    self._dizer(t, "ok")
+            except N.Erro as e:
+                self._dizer(str(e), "erro")
+            except Exception as e:
+                self._dizer(f"Deu um erro: {type(e).__name__}: {e}"[:160], "erro")
+            finally:
+                self._agindo = False
+        if not self._agindo:
+            self._agindo = True
+            threading.Thread(target=faz, daemon=True).start()
+
+    def aceitar(self, sim):
+        self._val["aceitar"] = int(bool(sim))
+        json.dump(self._val, open(self._cfg, "w"))
+
+    def ir_ate(self, nome):
+        self._agir(lambda s: s.outro(nome) and (s.ir(lambda: s.outro(nome)["pos"]) or f"Você está com {nome}"))
+
+    def voltar(self):
+        self._agir(lambda s: s.voltar() or "Você voltou para onde estava")
+
+    def chamar(self, nome):
+        def f(s):
+            self._dizer(f"Chamando {nome}. Não se mexa.")
+            if s.chamar(nome):
+                return f"{nome} chegou"
+            raise N.Erro(f"{nome} não veio. Ele precisa estar com o painel na versão 6 e com \"Deixar os amigos me chamarem\" ligado.")
+        self._agir(f)
+
+    def chamar_todos(self):
+        def f(s):
+            self._dizer("Chamando todos. Não se mexa.")
+            for _ in range(2):
+                s.acenar(S.VEM, S.TODOS)
+                time.sleep(0.6)
+            return "Chamei todo mundo"
+        self._agir(f)
+
+    def reviver(self):
+        self._agir(lambda s: s.reviver() or "Comando de reviver enviado")
+
+    def reviver_todos(self):
+        def f(s):
+            mortos = [p["nome"] for p in s.gente() if p["morto"] and not p["eu"]]
+            if not mortos:
+                raise N.Erro("Ninguém da sala está morto.")
+            self._dizer("Avisando os painéis. Não se mexa.")
+            for _ in range(2):
+                s.acenar(S.REVIVE, S.TODOS)
+                time.sleep(0.6)
+            return "Avisei: " + ", ".join(mortos)
+        self._agir(f)
+
+    def _obedecer(self, ordem, quem):
+        if ordem == S.VEM:
+            self._agir(lambda s: s.ir(lambda: s.outro(quem)["pos"]) or f"{quem} chamou você")
+        elif ordem == S.REVIVE and any(p["eu"] and p["morto"] for p in self._gente):
+            self._agir(lambda s: s.reviver() or f"{quem} reviveu você")
 
     def quantidade(self, item, n):
         self._mudar(lambda j: f"{N.CATALOGO[item]['nome']}: {j.por_quantidade(item, n)}")
@@ -359,7 +432,7 @@ class Api:
             j.lembrar()
 
     def _operario(self):
-        prox = prox_r = prox_a = 0.0
+        prox = prox_r = prox_a = prox_s = 0.0
         while not self._sair:
             try:
                 f = self._fila.get(timeout=0.5)
@@ -379,6 +452,10 @@ class Api:
                 elif self._estado == "pronto" and not self._perdeu and not self._jogo.ancora and time.time() > prox_a:
                     self._ancorar(self._jogo)
                     prox_a = time.time() + 10
+                elif self._estado == "pronto" and self._jogo.ancora and time.time() > prox_s and not (self._sala and self._sala.j is self._jogo and self._sala.listas):
+                    if not self._sala or self._sala.j is not self._jogo:
+                        self._sala = S.Sala(self._jogo)
+                    prox_s = time.time() + (5 if self._sala.achar() else 20)
                 elif self._estado == "pronto" and int(time.time()) % 5 == 0 and self._jogo.conferir():
                     self._ler_bolsa()
             except N.Erro as e:
@@ -389,7 +466,7 @@ class Api:
                 prox = time.time() + 12
 
     def _vigia(self):
-        antes, sumiu, t_val, t_loja = set(), 0.0, 0.0, 0.0
+        antes, sumiu, t_val, t_loja, t_gente = set(), 0.0, 0.0, 0.0, 0.0
         while not self._sair:
             time.sleep(0.03)
             j = self._jogo
@@ -409,6 +486,20 @@ class Api:
                         else:
                             self.ligar(nome, nome not in self._on)
                 antes = agora
+            s = self._sala
+            if s and s.listas and s.j is j:
+                r = s.ouvir() if self._val["aceitar"] and not self._agindo else None
+                if r:
+                    self._obedecer(*r)
+                if time.time() - t_gente > 0.5:
+                    t_gente = time.time()
+                    g = s.gente()
+                    eu = next((p["pos"] for p in g if p["eu"]), None)
+                    for p in g:
+                        p["dist"] = round(sum((a - b) ** 2 for a, b in zip(p["pos"], eu)) ** .5 / 100) if eu else None
+                    self._gente = g
+            else:
+                self._gente = []
             if self._estado != "pronto" or not self._trava.acquire(blocking=False):
                 continue
             try:
