@@ -23,7 +23,7 @@ PASTA_FOTOS = os.path.join(AQUI, "web", "fotos")
 FOTOS = {}
 for _arq in ("fotos_livres.json", "fotos.json"):   # a segunda ganha, se a foto existir neste PC
     FOTOS.update({int(k): v for k, v in json.load(open(os.path.join(AQUI, _arq))).items() if os.path.exists(os.path.join(PASTA_FOTOS, v))})
-VERSAO = 4
+VERSAO = 5
 REPO = "guilhermevv123/wukong-coop"
 URL_VERSAO = f"https://raw.githubusercontent.com/{REPO}/main/versao.json"
 URL_ARQUIVO = f"https://raw.githubusercontent.com/{REPO}/v{{versao}}/app/{{arq}}"
@@ -48,6 +48,8 @@ GRUPOS = [
         o("dano_x", "Multiplicar dano", "Ctrl+Num 2", val=2, un="x", lo=0, hi=1000, passo=.5),
         o("defesa_x", "Multiplicar defesa", "Ctrl+Num 3", val=2, un="x", lo=0, hi=100, passo=.5),
         o("gasto", "Gasto de fôlego", "Ctrl+Num 4", "0 não gasta nada, 1 é o normal", val=.5, un="x", lo=0, hi=5, passo=.1)]),
+    dict(titulo="Movimento", itens=[
+        o("velocidade", "Velocidade", "Ctrl+Num 7", "Andar, correr e pular. 1 é o normal", val=1.5, un="x", lo=.5, hi=5, passo=.25)]),
     dict(titulo="Ganhos", itens=[
         o("dinheiro_x", "Dinheiro ganho", "Ctrl+Num 5", "Fica salvo", val=5, un="x", lo=1, hi=100, passo=1),
         o("xp_x", "Experiência ganha", "Ctrl+Num 6", "Fica salvo", val=5, un="x", lo=1, hi=100, passo=1)]),
@@ -96,6 +98,8 @@ class Api:
         self._baixando = False
         self._lote = None      # fila de desbloqueio: {itens, feitos, falhas, din, preco, isca, encher}
         self._ganho = None
+        self._perdeu = 0.0     # desde quando a tela soltou o personagem (0 = esta tudo certo)
+        self._buscas = 0
         self._bolsa_n = 0
         self._cfg = os.path.join(AQUI, "config.json")
         try:
@@ -312,23 +316,53 @@ class Api:
             self._jogo = N.Jogo(pid)
             self._dados = self._jogo.recordar()
             self._pedido = self._lote = self._ganho = None
-        self._estado = "procurando"
-        ok = self._jogo.procurar_ficha()
+            self._buscas = 0
+        if self._estado != "esperando":
+            self._estado = "procurando"
+        # a busca rapida custa 1/10 da completa; a completa so entra na primeira vez e a cada 6 tentativas
+        j = self._jogo
+        rapido = bool(j.vt_bind) and self._buscas % 6 != 0
+        self._buscas += 1
+        b = j.achar_ficha(rapido)
+        if b:
+            with self._trava:
+                j.assumir(b)
+        ok = b is not None
         if ok and not (self._dados and self._jogo.conferir()):
             self._dados = self._jogo.procurar_dados()
         if ok and self._dados:
             self._jogo.lembrar()
             self._ler_bolsa()
-            self._estado = "pronto"
+            self._estado, self._perdeu, self._buscas = "pronto", 0.0, 0
             self._dizer("Personagem encontrado!", "ok")
         else:
             self._estado = "esperando"
 
+    def _retomar(self, j):
+        """O jogo troca o personagem ao renascer, transformar ou mudar de mapa: acha o novo sem desligar nada."""
+        if not j.vivo():
+            self._estado = "procurando"
+            return
+        b = j.achar_ficha(True)
+        if b:
+            with self._trava:
+                j.assumir(b)
+                self._perdeu = 0.0
+            j.lembrar()
+
+    def _ancorar(self, j):
+        """Com a ancora, o painel acompanha qualquer troca de personagem na hora, sem busca."""
+        r = j.achar_ancora()
+        if r:
+            with self._trava:
+                j.ancora = r
+            j.lembrar()
+
     def _operario(self):
-        prox = 0.0
+        prox = prox_r = prox_a = 0.0
         while not self._sair:
             try:
-                f = self._fila.get(timeout=1)
+                f = self._fila.get(timeout=0.5)
             except queue.Empty:
                 f = None
             try:
@@ -338,7 +372,13 @@ class Api:
                     t0 = time.time()
                     self._procurar()
                     t1 = time.time()   # descansa pelo menos o dobro do que a busca levou, para nao pesar no jogo
-                    prox = t1 + (3 if self._estado == "sem_jogo" else max(12, 2 * (t1 - t0)))
+                    prox = t1 + (3 if self._estado == "sem_jogo" else max(4, 2 * (t1 - t0)))
+                elif self._estado == "pronto" and self._perdeu and time.time() > prox_r:
+                    self._retomar(self._jogo)
+                    prox_r = time.time() + (1.5 if time.time() - self._perdeu < 20 else 10)
+                elif self._estado == "pronto" and not self._perdeu and not self._jogo.ancora and time.time() > prox_a:
+                    self._ancorar(self._jogo)
+                    prox_a = time.time() + 10
                 elif self._estado == "pronto" and int(time.time()) % 5 == 0 and self._jogo.conferir():
                     self._ler_bolsa()
             except N.Erro as e:
@@ -391,6 +431,10 @@ class Api:
             finally:
                 self._trava.release()
             t = time.time()
+            if f is None or j.fraco:
+                self._perdeu = self._perdeu or t
+            else:
+                self._perdeu = 0.0
             if f is not None:
                 sumiu = 0.0
                 if t - t_val > 0.5:
@@ -400,7 +444,7 @@ class Api:
                                       ataque=int(f[N.ATK]), defesa=int(f[N.DEF]), nivel=d.get("nivel"), pontos=d.get("pontos"), dinheiro=d.get("dinheiro"))
             else:
                 sumiu = sumiu or t
-                if t - sumiu > 5:   # trocou de mapa, morreu ou fechou o jogo
+                if t - sumiu > 20:   # tela de carregamento longa, menu inicial ou jogo fechado
                     sumiu = 0.0
                     self._estado = "procurando"
 

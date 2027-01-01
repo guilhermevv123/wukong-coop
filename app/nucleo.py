@@ -91,10 +91,19 @@ class Jogo:
         self.fixos = {}      # {nome: valor pedido}
         self.origem = {}     # {nome: (base original do jogo, base que eu escrevi)}
         self.dados = None  # enderecos de progresso, nivel, dinheiro e bolsa
+        self.fraco = False   # a tela soltou este personagem: ou o menu cobriu a tela, ou o jogo criou outro
+        self.hist = {}       # {personagem: (mexidos, origem)}: a transformacao troca de personagem e depois volta
+        self.vt_vel = 0
+        self.t_vel = 0.0
+        self.ancora = None   # (componente da tela de batalha, deslocamento, classe)
+        self.tabelas = []    # tabelas do jogo com personagens de jogador
+        self.nomes = {}      # nome de cada classe do jogo ja consultada
+        self.vel = None      # (objeto, valores) da velocidade do seu personagem
+        self.vel_orig = {}   # {objeto: {indice: (valor do jogo, valor que eu escrevi)}}
 
     # lembra os enderecos enquanto o jogo for o mesmo, para abrir rapido da proxima vez
     def lembrar(self):
-        json.dump(dict(chave=self.chave(), vt=self.vt_bind, dados=self.dados), open(os.path.join(AQUI, "memoria.json"), "w"))
+        json.dump(dict(chave=self.chave(), vt=self.vt_bind, ancora=self.ancora, tabelas=self.tabelas, dados=self.dados), open(os.path.join(AQUI, "memoria.json"), "w"))
 
     def recordar(self):
         try:
@@ -103,7 +112,7 @@ class Jogo:
             return False
         if m.get("chave") != self.chave():
             return False
-        self.vt_bind = m["vt"]
+        self.vt_bind, self.ancora, self.tabelas = m["vt"], m.get("ancora"), m.get("tabelas") or []
         if m["dados"] and self.conferir(m["dados"]):
             self.dados = m["dados"]
         return self.dados is not None
@@ -140,14 +149,18 @@ class Jogo:
         if not k32.WriteProcessMemory(self.h, int(a), C.byref(valor), C.sizeof(valor), C.byref(n)) or n.value != C.sizeof(valor):
             raise Erro("O jogo recusou a mudança.")
 
-    def blocos(self, extra=0):
+    def blocos(self, extra=0, rapido=False):
+        """Memoria do jogo em pedacos. Rapido: so os blocos do tamanho que o jogo usa para objetos pequenos (1/10 do total)."""
         a, m = 0, MBI()
-        regs = []
+        regs, tams = [], {}
         while a < HI and k32.VirtualQueryEx(self.h, a, C.byref(m), C.sizeof(m)):
             if m.State == 0x1000 and m.Type == 0x20000 and m.Protect == 0x04:
-                regs.append((m.Base, m.Size))
+                regs.append((m.Base, m.Size, m.AllocBase))
+                tams[m.AllocBase] = tams.get(m.AllocBase, 0) + m.Size
             a = m.Base + m.Size
-        for base, tam in regs:
+        for base, tam, dono in regs:
+            if rapido and not 1 << 19 <= tams[dono] < 1 << 20:
+                continue
             for off in range(0, tam, BLOCO):
                 d = self.ler(base + off, min(BLOCO + extra, tam - off))
                 if len(d) >= 64:
@@ -165,11 +178,32 @@ class Jogo:
                 return False
         return 0 <= f[HP] <= f[HPMAX] + 1
 
-    def procurar_ficha(self):
+    def procurar_ficha(self, rapido=False):
+        b = self.achar_ficha(rapido)
+        if b:
+            self.assumir(b)
+        return b is not None
+
+    def assumir(self, b):
+        """Passa a cuidar deste personagem. Se ele ja foi cuidado antes, lembra o que era original."""
+        if b == self.eu:
+            return
+        if self.eu:
+            self.hist[self.eu] = (self.mexidos, self.origem)
+        self.mexidos, self.origem = self.hist.pop(b, ({}, {}))
+        while len(self.hist) > 20:
+            self.hist.pop(next(iter(self.hist)))
+        self.eu, self.vel, self.fraco = b, None, False
+        self.vt_bind = self.q(b)[0]
+
+    def achar_ficha(self, rapido=False):
         """Acha a ficha do SEU personagem: a unica ligada a barra de vida da tela (muitos ouvintes)."""
+        e = self.atual()
+        if e:
+            return e
         if self.vt_bind:
             binds = []
-            for a, d in self.blocos():
+            for a, d in self.blocos(rapido=rapido):
                 u = d.view(np.uint64)
                 binds += [a + 8 * int(x) for x in np.flatnonzero(u == np.uint64(self.vt_bind))]
         else:
@@ -188,13 +222,9 @@ class Jogo:
             binds = list(self.apontam({o: 48 for o in listas}))
         bons = [(self.ouvintes(b), b) for b in binds if self.ler_ficha(b) is not None]
         bons.sort(reverse=True)
-        self.eu = None
         if bons and bons[0][0] >= 20 and (len(bons) == 1 or bons[0][0] >= 2 * bons[1][0]):
-            self.eu = bons[0][1]
-            self.vt_bind = self.q(self.eu)[0]
-            self.mexidos = {}
-            self.origem = {}
-        return self.eu is not None
+            return bons[0][1]
+        return None
 
     def ouvintes(self, b):
         w = self.q(self.q(b, 3)[2], 16)
@@ -213,12 +243,21 @@ class Jogo:
         return (arr + 32, f) if self.ficha_ok(f) else None
 
     def ficha(self):
-        if not self.eu or self.q(self.eu)[0] != self.vt_bind or self.ouvintes(self.eu) < 20:
+        if self.pai():
+            e = self.atual()
+            if e and e != self.eu:   # renasceu, transformou ou mudou de mapa: segue o novo na hora
+                self.assumir(e)
+            self.fraco = False
+            return self.ler_ficha(e) if e else None
+        if not self.eu or self.q(self.eu)[0] != self.vt_bind:
             return None
-        return self.ler_ficha(self.eu)
+        n = self.ouvintes(self.eu)
+        self.fraco = n < 20
+        return self.ler_ficha(self.eu) if 1 <= n < 100000 else None
 
     def aplicar(self, on, val):
         """Uma passada com as opcoes ligadas. Devolve os valores atuais, ou None se a ficha sumiu."""
+        self.aplicar_vel(val["velocidade"] if "velocidade" in on else None)
         r = self.ficha()
         if r is None:
             return None
@@ -286,6 +325,144 @@ class Jogo:
             else:
                 self.origem[nome] = (orig, alvo)
         return f
+
+    # ---- velocidade ----
+    def classe(self, vt):
+        """Nome da classe do objeto, lido do proprio jogo."""
+        if vt not in self.nomes:
+            k = self.q(vt)[0]
+            p = self.q(k + 72)[0] if LO < k < HI and self.q(k)[0] == k else 0
+            b = self.ler(p & ~7, 72).tobytes()[p & 7:].split(b"\0")[0] if LO < p < HI else b""
+            if len(self.nomes) > 50000:
+                self.nomes.clear()
+            self.nomes[vt] = b.decode("ascii", "ignore") or None
+        return self.nomes[vt]
+
+    def dono(self, loc):
+        """Comeco do objeto em que este endereco esta."""
+        w = self.ler(loc - 4096, 4104).view(np.uint64).tolist()
+        for i in range(len(w) - 3, -1, -1):
+            if w[i + 1] == 0 and LO < w[i] < HI and w[i] % 8 == 0 and self.classe(w[i]):
+                return loc - 4096 + 8 * i
+        return None
+
+    def ler_vel(self, t):
+        d = self.ler(t & ~7, 56)
+        f = np.frombuffer(d.tobytes(), dtype=np.float32)[(t & 7) // 4:][:11]
+        ok = len(f) == 11 and np.isfinite(f).all() and f[:6].min() > 0 and f[6:8].min() >= 0 and f[:8].max() < 20000 and 0 < f[8] <= 2 and 0 <= f[9:].min() and f[9:].max() < 100
+        return f if ok else None
+
+    def eh(self, x, nome):
+        return LO < x < HI and x % 8 == 0 and self.classe(self.q(x)[0]) == nome
+
+    def vetor(self, x, teto=4096):
+        """Conteudo de um vetor do jogo."""
+        w = self.q(x, 4)
+        return self.q(x + 32, w[3]) if w[1] == 0 == w[2] and 0 < w[3] <= teto else []
+
+    def valores(self, dic):
+        """Valores de um dicionario do jogo: cada entrada ocupa 3 palavras (controle, chave, valor)."""
+        x = self.q(dic + 24)[0]
+        w = self.q(x, 4)
+        return self.q(x + 32, 3 * w[3])[2::3] if w[1] == 0 == w[2] and 0 < w[3] <= 4096 else []
+
+    def pai(self):
+        """Atributos do personagem que voce controla agora, pelo componente da tela de batalha (nao muda de lugar)."""
+        if not self.ancora:
+            return 0
+        b, desl, vt = self.ancora
+        if self.q(b)[0] != vt or self.classe(vt) != "BPS_BattleMainInfoComp":
+            self.ancora = None
+            return 0
+        a = self.q(b + desl)[0]
+        return a if self.eh(a, "BUC_AttrContainer") else 0
+
+    def atual(self):
+        """Ficha do personagem controlado agora, direto, sem busca."""
+        a = self.pai()
+        e = self.q(a + 32)[0] if a else 0
+        return e if e and (not self.vt_bind or self.q(e)[0] == self.vt_bind) and self.ler_ficha(e) else 0
+
+    def achar_ancora(self, rapido=True):
+        """Uma vez por jogo aberto: acha o componente da tela de batalha que sempre aponta para o seu personagem."""
+        eu = self.eu
+        if not eu:
+            return None
+        pais = []
+        for a, d in self.blocos(rapido=rapido):
+            pais += [a + 8 * int(x) - 32 for x in np.flatnonzero(d.view(np.uint64) == np.uint64(eu))]
+        pais = [p for p in pais if self.eh(p, "BUC_AttrContainer")]
+        if not pais:
+            return None
+        vt, achou = np.uint64(self.q(pais[0])[0]), None
+        for a, d in self.blocos(rapido=rapido):
+            u = d.view(np.uint64)
+            for x in np.flatnonzero(u == np.uint64(pais[0])):
+                loc = a + 8 * int(x)
+                b = self.dono(loc)
+                if b and self.eh(b, "BPS_BattleMainInfoComp"):
+                    achou = [b, loc - b, self.q(b)[0]]
+            for x in np.flatnonzero(u == vt):   # as tabelas dos personagens, para achar a velocidade
+                t = self.tabela(a + 8 * int(x))
+                if t and t not in self.tabelas:
+                    self.tabelas.append(t)
+        return achou
+
+    def tabela(self, a):
+        """Tabela do jogo onde mora o dono destes atributos (so personagem de jogador)."""
+        o = self.q(a + 40)[0]
+        return next((x for x in self.q(o, 140)[2:] if self.eh(x, "Chunk")), 0) if self.eh(o, "BGUPlayerCharacterCS") else 0
+
+    def achar_vel(self):
+        """(objeto, valores) da velocidade do SEU personagem: mesma vaga dos atributos nas tabelas do jogo."""
+        a = self.pai()
+        if not a:
+            return None
+        t = self.tabela(a)
+        if t and t not in self.tabelas:
+            self.tabelas.append(t)
+        for tab in [t] * bool(t) + [x for x in self.tabelas if x != t and self.eh(x, "Chunk")]:
+            vaga = next((v.index(a) for v in (self.vetor(y) for y in self.valores(self.q(tab + 40)[0])) if a in v), None)
+            if vaga is None:
+                continue
+            for lista in self.valores(self.q(tab + 24)[0]):
+                v = self.vetor(self.q(lista + 16)[0]) if self.eh(lista, "List`1") else []
+                if len(v) > vaga and self.eh(v[vaga], "BUC_SpeedCtrlData"):
+                    t = self.q(v[vaga] + 48)[0]
+                    if self.ler_vel(t) is not None:
+                        self.vt_vel = self.q(v[vaga])[0]
+                        return v[vaga], t
+        return None
+
+    def aplicar_vel(self, x):
+        """Multiplica andar, correr e pular. x None: devolve o valor do jogo em todos que foram mudados."""
+        if x is None:
+            for s in list(self.vel_orig):
+                t = self.q(s + 48)[0]
+                f = self.ler_vel(t) if self.q(s)[0] == self.vt_vel else None
+                for i, (orig, escrito) in self.vel_orig.pop(s).items():
+                    if f is not None and abs(float(f[i]) - escrito) < 0.05:
+                        self.escrever(t + 4 * i, C.c_float(orig))
+            return
+        s, t = self.vel or (0, 0)
+        f = self.ler_vel(t) if s and self.q(s)[0] == self.vt_vel and self.q(s + 48)[0] == t else None
+        if f is None:
+            self.vel = None
+            if time.time() - self.t_vel > 0.5:
+                self.t_vel = time.time()
+                self.vel = self.achar_vel()
+            return
+        guarda = self.vel_orig.setdefault(s, {})
+        for i in (0, 1, 2, 6, 7):
+            v = float(f[i])
+            tem = guarda.get(i)
+            orig = tem[0] if tem and abs(v - tem[1]) < 0.05 else v   # o jogo recalculou: esse passa a ser o original
+            alvo = min(orig * x, 15000)
+            if abs(alvo - v) > 0.05:
+                self.escrever(t + 4 * i, C.c_float(alvo))
+            guarda[i] = (orig, alvo)
+        while len(self.vel_orig) > 20:
+            self.vel_orig.pop(next(iter(self.vel_orig)))
 
     # ---- experiencia, nivel, dinheiro e bolsa ----
     def procurar_dados(self):

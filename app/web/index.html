@@ -93,7 +93,7 @@ nav{position:relative}.marca{position:absolute;left:12px;right:12px;top:0;height
 .linha.on .chave{box-shadow:0 0 14px #ff9a1f66}
 .assina{position:absolute;left:26px;bottom:14px;font:700 12.5px Rei,serif;letter-spacing:.14em;color:#e9c987}
 .brasa{position:absolute;bottom:-6px;width:3px;height:3px;border-radius:50%;background:#ffb04a;animation:brasa 7s linear infinite;opacity:0}
-@keyframes brasa{10%{opacity:.9}80%{opacity:.5}to{transform:translate(30px,-150px);opacity:0}}
+.longe #brasas{display:none}@keyframes brasa{10%{opacity:.9}80%{opacity:.5}to{transform:translate(30px,-150px);opacity:0}}
 @font-face{font-family:Rei;src:url(cinzel.woff2)}
 /* desbloquear em massa */
 .massa{background:linear-gradient(100deg,#3a1d10,#241612 55%,var(--faixa));border-radius:11px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
@@ -266,6 +266,7 @@ function abertura(){
   v.onplaying=()=>api.som(true); v.onended=()=>sai(); v.onerror=()=>sai(); A.onclick=()=>sai(true); addEventListener('keydown',()=>sai(true),{once:true}); setTimeout(sai,9000)
   v.play().catch(()=>sai())
 }
+const foco=()=>document.documentElement.classList.toggle('longe',!document.hasFocus()); addEventListener('blur',foco); addEventListener('focus',foco); foco()   // sem foco, nada se mexe: sobra placa de video para o jogo
 for(let i=0;i<12;i++)$('#brasas').append(el(`<i class="brasa" style="left:${300+i*47}px;animation-delay:${-i*1.7}s;animation-duration:${6+i%4}s"></i>`))
 async function comecar(){
   api=window.pywebview.api; abertura(); marcar(); D=await api.inicio(); D.catalogo.forEach(c=>cat[c.id]=c); montar(); meus()
