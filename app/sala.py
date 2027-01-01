@@ -80,6 +80,7 @@ class Sala:
         self.console = 0
         self.volta = None    # onde eu estava antes do ultimo teleporte
         self.obedeci = 0.0
+        self.velha = 0.0
 
     # ---- achar a lista do mod (uma vez por sala) ----
     def elem(self, vt):
@@ -120,6 +121,7 @@ class Sala:
         segura = {l - 24 for l, _ in self.quem_cita(mapas) if j.classe(j.q(l - 24)[0]) == "StructHeap`1"}
         if not segura:
             return False
+        opcoes = []
         for l, _ in self.quem_cita(segura):
             v = self.vetor_de(l, "StructHeap", 64)
             if not v:
@@ -130,11 +132,34 @@ class Sala:
                 if n in LISTAS:
                     achou[n] = h
             if len(achou) == len(LISTAS):
-                self.listas = achou
-                if any(p["eu"] for p in self.gente()):
-                    return True
-        self.listas = {}
-        return False
+                opcoes.append(achou)
+        # ao reconectar, a lista da sala antiga continua na memoria: vale a que acompanha minha posicao de verdade
+        notas = []
+        for o in opcoes:
+            self.listas = o
+            g = self.gente()
+            d = self.atraso(g)
+            if d is not None:
+                notas.append((d < 300, len(g), -d, len(notas), o))
+        self.listas = max(notas)[4] if notas else {}
+        self.velha = 0.0
+        return bool(notas)
+
+    def atraso(self, g):
+        """Distancia, em cm, entre onde a lista diz que estou e onde estou."""
+        eu = next((p["pos"] for p in g if p["eu"]), None)
+        p = self.onde() if eu else None
+        return float(np.linalg.norm(np.array(eu) - p)) if p is not None else None
+
+    def conferir(self, g):
+        """Se a lista parou de me acompanhar, e de uma sala antiga: larga para procurar a nova."""
+        d = self.atraso(g)
+        if d is None or d < 1500:
+            self.velha = 0.0
+        elif not self.velha:
+            self.velha = time.time()
+        elif time.time() - self.velha > 3:
+            self.listas = {}
 
     def dados(self, nome, n):
         """Bytes da lista, ou nada se ela saiu do lugar."""
@@ -166,7 +191,7 @@ class Sala:
             pos = np.frombuffer(tr[28 * i:28 * i + 12], dtype=np.float32).astype(float)
             if ator == eu:
                 self.nome = nome
-            out.append(dict(nome=nome, vida=float(vida), vida_max=float(base), morto=bool(vida <= 0), pos=pos.tolist(), eu=ator == eu))
+            out.append(dict(nome=nome, vida=float(vida), vida_max=float(base), morto=bool(vida <= 0 or hp[16 * i + 12] == 1), pos=pos.tolist(), eu=ator == eu))
         if not any(p["eu"] for p in out):   # transformado, a lista ainda guarda o corpo antigo
             for p in out:
                 p["eu"] = p["nome"] == self.nome

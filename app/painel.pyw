@@ -24,7 +24,7 @@ PASTA_FOTOS = os.path.join(AQUI, "web", "fotos")
 FOTOS = {}
 for _arq in ("fotos_livres.json", "fotos.json"):   # a segunda ganha, se a foto existir neste PC
     FOTOS.update({int(k): v for k, v in json.load(open(os.path.join(AQUI, _arq))).items() if os.path.exists(os.path.join(PASTA_FOTOS, v))})
-VERSAO = 6
+VERSAO = 7
 REPO = "guilhermevv123/wukong-coop"
 URL_VERSAO = f"https://raw.githubusercontent.com/{REPO}/main/versao.json"
 URL_ARQUIVO = f"https://raw.githubusercontent.com/{REPO}/v{{versao}}/app/{{arq}}"
@@ -214,13 +214,11 @@ class Api:
     def reviver_todos(self):
         def f(s):
             mortos = [p["nome"] for p in s.gente() if p["morto"] and not p["eu"]]
-            if not mortos:
-                raise N.Erro("Ninguém da sala está morto.")
             self._dizer("Avisando os painéis. Não se mexa.")
             for _ in range(2):
                 s.acenar(S.REVIVE, S.TODOS)
                 time.sleep(0.6)
-            return "Avisei: " + ", ".join(mortos)
+            return "Avisei: " + ", ".join(mortos) if mortos else "Avisei todos, mas aqui ninguém aparece morto"
         self._agir(f)
 
     def _obedecer(self, ordem, quem):
@@ -494,6 +492,7 @@ class Api:
                 if time.time() - t_gente > 0.5:
                     t_gente = time.time()
                     g = s.gente()
+                    s.conferir(g)
                     eu = next((p["pos"] for p in g if p["eu"]), None)
                     for p in g:
                         p["dist"] = round(sum((a - b) ** 2 for a, b in zip(p["pos"], eu)) ** .5 / 100) if eu else None

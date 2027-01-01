@@ -220,7 +220,7 @@ function amigos(s){
   const G=$('#gente'), o=s.gente.filter(p=>!p.eu), eu=s.gente.find(p=>p.eu), bt=(t,f,c='',q=false)=>{const b=el(`<button class="bt ${c}">${t}</button>`);b.disabled=s.agindo||q;b.onclick=f;return b}
   G.replaceChildren(...(o.length?o.map(p=>{const r=el(`<div class="amigo ${p.morto?'morto':''}"><span class="quem"><b>${esc(p.nome)}</b><small>${p.morto?'Morto':'Vida '+Math.round(p.vida)}${p.dist==null?'':', a '+p.dist.toLocaleString('pt-BR')+' m'}</small><i><u style="width:${Math.min(100,100*p.vida/Math.max(p.vida_max,p.vida,1))}%"></u></i></span></div>`)
     r.append(bt('Trazer até mim',()=>api.chamar(p.nome),'f',p.morto),bt('Ir até ele',()=>api.ir_ate(p.nome)));return r}):[el('<p class="vazio">Nenhum amigo na mesma área. Quando alguém entrar, aparece aqui.</p>')]))
-  $('#geral').replaceChildren(bt('Trazer todos',()=>api.chamar_todos(),'f',!o.length),bt('Reviver todos',()=>api.reviver_todos(),'f',!o.some(p=>p.morto)),bt('Me reviver',()=>api.reviver(),'',!eu?.morto),bt('Voltar onde eu estava',()=>api.voltar(),'',!s.volta))
+  $('#geral').replaceChildren(bt('Trazer todos',()=>api.chamar_todos(),'f',!o.length),bt('Reviver todos',()=>api.reviver_todos(),'f',!o.length),bt('Me reviver',()=>api.reviver(),'',!eu?.morto),bt('Voltar onde eu estava',()=>api.voltar(),'',!s.volta))
 }
 $('#aceita .chave').onclick=e=>{const v=e.currentTarget.getAttribute('aria-checked')!='true';e.currentTarget.setAttribute('aria-checked',v);api.aceitar(v)}
 let filaTxt=''
@@ -263,7 +263,7 @@ let some; function dizer(t,tipo){const a=$('#aviso');a.textContent=t;a.className
 const fala={sem_jogo:'Jogo fechado. Abra pelo atalho do co-op.',procurando:'Procurando seu personagem. Pode levar 1 minuto.',esperando:'Jogo aberto. Entre na partida e solte o personagem.',pronto:'Conectado ao seu personagem'}
 function mostrar(s){
   if(!s.bolsa)s.bolsa=E.bolsa; E=s; fila(s); amigos(s); novidade(s.nova); document.body.className=s.estado; $('#sinal').textContent=fala[s.estado]
-  document.querySelectorAll('.linha').forEach(r=>{if($('.chave',r))pinta(r,s.on.includes(r.dataset.id))})
+  document.querySelectorAll('.linha[data-id]').forEach(r=>{if($('.chave',r))pinta(r,s.on.includes(r.dataset.id))})
   const v=s.vals; if(v.vida){for(const k of ['vida','mana','folego']){$('#b-'+k).style.width=100*v[k][0]/v[k][1]+'%';$('#t-'+k).textContent=v[k][0]+' / '+v[k][1]}
     for(const k of ['nivel','pontos','dinheiro','ataque','defesa'])$('#v-'+k).textContent=v[k]==null?'':v[k].toLocaleString('pt-BR')}
   if(s.aviso.n>avisoN){avisoN=s.aviso.n;dizer(s.aviso.texto,s.aviso.tipo)}
